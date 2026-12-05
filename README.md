@@ -48,4 +48,16 @@ Then fetch one file with `GET /repositories/{repository_id}/source?path=src/main
 
 Filtering reduces the paths we need to inspect when understanding or searching code. Fetching one file at a time keeps responses manageable and makes failures easy to identify. This step uses filesystem rules only; it does not need AI.
 
+## Understand one Python file with an AST
+
+Use `GET /repositories/{repository_id}/ast?path=src/main.py` to parse one Python file. The response summarizes classes, functions (including nested functions and async functions), imports, and line numbers. The parser does not run the code. It uses the same path checks and 1 MB text limit as the source endpoint.
+
+An AST lets us identify code structure instead of matching words. For example, it can distinguish a function definition from a comment containing the function's name. This first step supports `.py` files only. Other file types return 415; invalid Python returns 422 with the syntax error's line and column. Adding parsers for other languages and linking symbols across files are later steps.
+
+## Inspect one Python file with a Tree-sitter CST
+
+Use `GET /repositories/{repository_id}/cst?path=src/main.py&limit=500` to inspect the concrete syntax tree of one Python file. The response is a flat, depth-first list of nodes with `index` and `parent_index` links. It includes named grammar nodes and anonymous syntax tokens, their node types, byte offsets, and line/column ranges. Lines start at 1; columns start at 0 and count bytes. `truncated` is true if the requested node limit was reached before the whole tree was returned.
+
+Tree-sitter can return a useful tree for incomplete code. `has_errors` reports whether any syntax errors are present, and individual nodes have `is_error` and `is_missing` flags. This differs from the Python AST endpoint, which rejects syntax errors. This first CST step supports `.py` files only and uses the same source-file path and 1 MB size checks. The parser is created per request so simultaneous users do not share parser state.
+
 Run focused tests with `.venv\Scripts\python -m unittest discover -s tests -v`.

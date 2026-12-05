@@ -7,6 +7,8 @@ from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Query, Response
 from pydantic import BaseModel
 
+from app.ast_analysis import AstSummary, analyze_python_file
+from app.cst_analysis import CstResult, analyze_python_cst
 from app.repositories import CloneResult, clone_repository
 from app.source import SourceFile, parse_extensions, read_source_file
 from app.traversal import FileList, list_repository_files
@@ -69,3 +71,19 @@ def list_source_files(
 def get_source(repository_id: str, path: str = Query(min_length=1)) -> SourceFile:
     """Read one UTF-8 text file from a cloned repository."""
     return read_source_file(repository_storage_root(), repository_id, path)
+
+
+@app.get("/repositories/{repository_id}/ast", response_model=AstSummary)
+def get_ast(repository_id: str, path: str = Query(min_length=1)) -> AstSummary:
+    """Summarize functions, classes, and imports in one Python file."""
+    return analyze_python_file(repository_storage_root(), repository_id, path)
+
+
+@app.get("/repositories/{repository_id}/cst", response_model=CstResult)
+def get_cst(
+    repository_id: str,
+    path: str = Query(min_length=1),
+    limit: int = Query(default=500, ge=1, le=2000),
+) -> CstResult:
+    """Return a bounded Tree-sitter CST for one Python file."""
+    return analyze_python_cst(repository_storage_root(), repository_id, path, limit)
