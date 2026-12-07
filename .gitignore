@@ -1,6 +1,7 @@
 .venv/
 .env
 repositories/
+indexes/
 *.egg-info/
 __pycache__/
 *.pyc

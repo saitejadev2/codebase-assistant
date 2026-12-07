@@ -15,6 +15,9 @@ class FunctionInfo(BaseModel):
     line_start: int
     line_end: int
     is_async: bool
+    signature: str
+    decorators: list[str]
+    docstring: str | None
 
 
 class ClassInfo(BaseModel):
@@ -22,6 +25,9 @@ class ClassInfo(BaseModel):
     qualified_name: str
     line_start: int
     line_end: int
+    bases: list[str]
+    decorators: list[str]
+    docstring: str | None
 
 
 class ImportInfo(BaseModel):
@@ -52,6 +58,9 @@ class StructureVisitor(ast.NodeVisitor):
                 qualified_name=qualified_name,
                 line_start=node.lineno,
                 line_end=node.end_lineno or node.lineno,
+                bases=[ast.unparse(base) for base in node.bases],
+                decorators=[ast.unparse(decorator) for decorator in node.decorator_list],
+                docstring=ast.get_docstring(node),
             )
         )
         self.scope.append(node.name)
@@ -68,6 +77,13 @@ class StructureVisitor(ast.NodeVisitor):
         self, node: ast.FunctionDef | ast.AsyncFunctionDef, is_async: bool
     ) -> None:
         qualified_name = ".".join([*self.scope, node.name])
+        type_parameters = getattr(node, "type_params", [])
+        name = node.name
+        if type_parameters:
+            name += "[" + ", ".join(ast.unparse(param) for param in type_parameters) + "]"
+        signature = f"{name}({ast.unparse(node.args)})"
+        if node.returns is not None:
+            signature += f" -> {ast.unparse(node.returns)}"
         self.functions.append(
             FunctionInfo(
                 name=node.name,
@@ -75,6 +91,9 @@ class StructureVisitor(ast.NodeVisitor):
                 line_start=node.lineno,
                 line_end=node.end_lineno or node.lineno,
                 is_async=is_async,
+                signature=signature,
+                decorators=[ast.unparse(decorator) for decorator in node.decorator_list],
+                docstring=ast.get_docstring(node),
             )
         )
         self.scope.append(node.name)
@@ -95,6 +114,8 @@ def analyze_python_file(storage_root: Path, repository_id: str, path: str) -> As
     source = read_source_file(storage_root, repository_id, path)
     try:
         tree = ast.parse(source.content, filename=path)
+        visitor = StructureVisitor()
+        visitor.visit(tree)
     except SyntaxError as error:
         raise HTTPException(
             status_code=422,
@@ -108,8 +129,6 @@ def analyze_python_file(storage_root: Path, repository_id: str, path: str) -> As
     except RecursionError:
         raise HTTPException(status_code=422, detail="Python syntax is too deeply nested") from None
 
-    visitor = StructureVisitor()
-    visitor.visit(tree)
     return AstSummary(
         repository_id=repository_id,
         path=path,

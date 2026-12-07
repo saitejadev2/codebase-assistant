@@ -6,12 +6,19 @@ from typing import Literal
 import tree_sitter_python
 from fastapi import HTTPException
 from pydantic import BaseModel
-from tree_sitter import Language, Parser
+from tree_sitter import Language, Parser, Tree
 
 from app.source import read_source_file
 
 
 PYTHON_LANGUAGE = Language(tree_sitter_python.language())
+
+
+def parse_python(source: bytes) -> Tree:
+    tree = Parser(PYTHON_LANGUAGE).parse(source)
+    if tree is None:
+        raise RuntimeError("Tree-sitter did not return a tree")
+    return tree
 
 
 class CstNode(BaseModel):
@@ -47,10 +54,10 @@ def analyze_python_cst(
         raise HTTPException(status_code=415, detail="CST analysis currently supports .py files only")
 
     source = read_source_file(storage_root, repository_id, path)
-    parser = Parser(PYTHON_LANGUAGE)
-    tree = parser.parse(source.content.encode("utf-8"))
-    if tree is None:
-        raise HTTPException(status_code=503, detail="Tree-sitter could not parse the file")
+    try:
+        tree = parse_python(source.content.encode("utf-8"))
+    except RuntimeError:
+        raise HTTPException(status_code=503, detail="Tree-sitter could not parse the file") from None
 
     nodes: list[CstNode] = []
     pending = [(tree.root_node, None, 0, None)]
