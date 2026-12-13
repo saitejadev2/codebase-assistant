@@ -103,3 +103,22 @@ Use a Sentence Transformers checkpoint with a standard text tokenizer, safetenso
 The embedding input hash identifies the complete prompted text. The cache key also incorporates the model revision, prompt settings, normalization, dimensions and runtime versions. These keys prepare for reuse in a future index. The current pipeline returns vectors and failures in the response.
 
 Run the local exact cosine demonstration with `.venv\Scripts\python -m scripts.embedding_demo`. It prints ranked functions for two natural language queries against three sample chunks. Run the tests with `.venv\Scripts\python -m unittest discover -s tests -v`.
+
+## Search a cloned repository
+
+1. In `/docs`, clone a public GitHub URL and copy the returned repository ID.
+2. Call `POST /repositories/{repository_id}/embeddings/refresh`. This builds a SQLite snapshot under `INDEXES_DIR` using the existing chunker and embedding model. Review `issues` and `incomplete` for any files or chunks that could not be indexed. Refresh again after code or embedding configuration changes.
+3. Call `POST /repositories/{repository_id}/search` with a body such as `{"query":"Where is a GitHub URL validated?","k":5}`. Each hit includes a score and the original chunk with its ID, source, file path, and line range.
+
+The optional `metric` accepts `cosine`, `dot`, or `euclidean`. By default, search uses the model's similarity metric. An optional `threshold` is inclusive and acts as a minimum for cosine or dot product and a maximum for Euclidean distance. Empty or filtered results use `insufficient_retrieval_evidence`. This status describes the retrieved evidence and does not establish whether the repository contains the requested functionality.
+
+Refreshes replace the snapshot in one transaction. Search reads the latest committed snapshot and embeds only the query. It loads the repository's vectors and metadata into memory and scores every vector. The first request may also load the model. Reported timings cover query inference, index reading, ranking, and total retrieval after model initialization.
+
+### Evaluate retrieval
+
+```powershell
+$env:HF_HOME = Join-Path (Get-Location) '.venv\huggingface'
+.venv\Scripts\python.exe -m scripts.retrieval_evaluation all --k 3
+```
+
+Run `semantic` for manually labeled code with the real model or `scalability` for synthetic timings and memory. The semantic run reports Precision@K across all queries, including the unrelated question, and Recall@K and MRR across queries with relevant labels. MRR uses the full ranking after any selected threshold. The scalability run measures search over an already loaded matrix. Its memory figures cover the matrix and traced temporary allocations, excluding model weights and SQLite metadata.

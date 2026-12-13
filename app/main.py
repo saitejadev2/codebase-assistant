@@ -1,11 +1,12 @@
 """FastAPI application entry point."""
 
 import os
+import sqlite3
 from pathlib import Path
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Query, Response
-from pydantic import BaseModel
+from pydantic import BaseModel, Field, FiniteFloat, ValidationError
 
 from app.ast_analysis import AstSummary, analyze_python_file
 from app.chunking import (
@@ -25,8 +26,10 @@ from app.embeddings import (
 )
 from app.indexing import IndexSnapshot, RefreshResult, get_index, refresh_index
 from app.repositories import CloneResult, clone_repository
+from app.retrieval import IncompatibleIndex, InvalidVectors, Metric, SearchResult, search_repository
 from app.source import SourceFile, parse_extensions, read_source_file
-from app.traversal import FileList, list_repository_files
+from app.traversal import FileList, list_repository_files, repository_root
+from app.vector_store import SQLiteVectorStore, VectorRefreshResult, refresh_vectors
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -41,6 +44,12 @@ class CloneRequest(BaseModel):
 
 class EmbeddingQuery(BaseModel):
     query: str
+
+
+class SearchRequest(EmbeddingQuery):
+    k: int = Field(default=5, ge=1, le=100)
+    metric: Metric | None = None
+    threshold: FiniteFloat | None = None
 
 
 def repository_storage_root() -> Path:
@@ -140,6 +149,47 @@ def embed_query(request: EmbeddingQuery) -> EmbeddingVector:
         raise HTTPException(status_code=422, detail=str(error)) from None
     except EmbeddingUnavailable as error:
         raise HTTPException(status_code=503, detail=str(error)) from error
+
+
+@app.post("/repositories/{repository_id}/embeddings/refresh", response_model=VectorRefreshResult)
+def refresh_repository_embeddings(
+    repository_id: str,
+    max_tokens: int = Query(default=512, ge=1, le=MODEL_INPUT_LIMIT),
+    overlap_tokens: int = Query(default=0, ge=0, lt=MODEL_INPUT_LIMIT),
+) -> VectorRefreshResult:
+    storage = repository_storage_root()
+    repository_root(storage, repository_id)
+    if overlap_tokens >= max_tokens:
+        raise HTTPException(status_code=422, detail="Overlap must be smaller than the chunk token budget.")
+    try:
+        return refresh_vectors(
+            storage, SQLiteVectorStore(index_storage_root()), repository_id,
+            get_embedding_pipeline(), max_tokens, overlap_tokens,
+        )
+    except (EmbeddingUnavailable, TokenizerUnavailable) as error:
+        raise HTTPException(status_code=503, detail=str(error)) from error
+    except (OSError, sqlite3.Error, InvalidVectors) as error:
+        raise HTTPException(status_code=503, detail="Could not write the embedding snapshot.") from error
+
+
+@app.post("/repositories/{repository_id}/search", response_model=SearchResult)
+def search_repository_code(repository_id: str, request: SearchRequest) -> SearchResult:
+    repository_root(repository_storage_root(), repository_id)
+    if not request.query.strip():
+        raise HTTPException(status_code=422, detail="Query must contain text.")
+    try:
+        return search_repository(
+            repository_id, request.query, SQLiteVectorStore(index_storage_root()),
+            get_embedding_pipeline(), request.k, request.metric, request.threshold,
+        )
+    except InvalidEmbeddingInput as error:
+        raise HTTPException(status_code=422, detail=str(error)) from None
+    except IncompatibleIndex as error:
+        raise HTTPException(status_code=409, detail=str(error)) from None
+    except EmbeddingUnavailable as error:
+        raise HTTPException(status_code=503, detail=str(error)) from error
+    except (OSError, sqlite3.Error, InvalidVectors, ValidationError) as error:
+        raise HTTPException(status_code=503, detail="Could not read or score the embedding snapshot.") from error
 
 
 @app.get("/repositories/{repository_id}/ast", response_model=AstSummary)
