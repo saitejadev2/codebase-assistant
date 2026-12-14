@@ -1,0 +1,1978 @@
+{
+  "runtime": "Windows-11-10.0.26300-SP0, Python 3.13.15, PyTorch 2.15.0+cpu, NumPy 2.5.5",
+  "device": "cpu",
+  "torch_threads": 2,
+  "warmup": 1,
+  "repeats": 1,
+  "command": ".venv\\Scripts\\python.exe -m scripts.model_benchmark",
+  "chunks": [
+    {
+      "id": "7fdb52c6fc18215359c9805ee42238b657ea8ef9b0365987c7999406bd6cc351",
+      "path": "maths.py",
+      "start_line": 1,
+      "content_hash": "0f01ec0b77bb7b5aeea3995e5060b47cdc043a775e871d784acec9863cfdba3c"
+    },
+    {
+      "id": "17be0ada0556571177919e68d6cc1a6d5b3dfb5715c5c0f96a0b83c6eb05ba88",
+      "path": "files.py",
+      "start_line": 1,
+      "content_hash": "87c987ee39a8dba2cd11db502a49ed322a6e09f5159ee4884ce60ae5bdb54793"
+    },
+    {
+      "id": "41b64d1a0cce066f9f66397e25a1a047b01126fe404bb0f51304c027831c8d0b",
+      "path": "files.py",
+      "start_line": 5,
+      "content_hash": "79ba90237a9cc8ac46e483c36cf8fb8a21be36e56ff541ae537b4bdc68b0c049"
+    },
+    {
+      "id": "7ef1085f020e2c7cf2b5d4fcdc7feb7291e98d2268241b2361507e5b7763c33b",
+      "path": "sales_discount.py",
+      "start_line": 1,
+      "content_hash": "1d84a6a3f7e439e65b3bd9cc553aaa60b0aa74aebb5dcab9fbb9a08c02e73e6c"
+    },
+    {
+      "id": "75565ae0a7549df2dec732aea65ba945bd554f47bdd5b33980f24f7c6bbefc3d",
+      "path": "sensor_calibration.py",
+      "start_line": 1,
+      "content_hash": "1d84a6a3f7e439e65b3bd9cc553aaa60b0aa74aebb5dcab9fbb9a08c02e73e6c"
+    },
+    {
+      "id": "b6c4975d50072256cbea7eb859ddc074ab2b9cddc17ea93b64387d7d94e63925",
+      "path": "subscriptions.py",
+      "start_line": 1,
+      "content_hash": "526ed7e47b430fbc5a19cb430b0dc83d44180a813fcad4fc4795c618cc20afce"
+    },
+    {
+      "id": "16632f0a741610e1ab5f82287112b7c96324839aefc7ad2e5e682f62f8facef1",
+      "path": "subscriptions.py",
+      "start_line": 12,
+      "content_hash": "f0dee23b76c9817088d9c1fdaad9995fdd796c8f05303c87f5b7ccd12cc053c3"
+    },
+    {
+      "id": "82ec4265d2cc5fd8555d6ed06d355300ee5d5c5129ee9c3ae71a8e488a1f89d1",
+      "path": "subscriptions.py",
+      "start_line": 22,
+      "content_hash": "124cc6a64b487c7b6a19454dce5ab46c4969dad39ea1c65253c8a88b574755d7"
+    },
+    {
+      "id": "c545b76ce75d42e253d4012701273a060277a25d4ab6197efbadfafb0e11ed2d",
+      "path": "subscriptions.py",
+      "start_line": 32,
+      "content_hash": "b49419f07f2a133d9592e7f82b9dfb2701e0152d205c312e4bd020c2ff92799c"
+    },
+    {
+      "id": "225b12f28684dd22eb74af619e4592c35549bc4ca145ded7fc29933d79ebd1ec",
+      "path": "dedupe.js",
+      "start_line": 1,
+      "content_hash": "854c164917b94c7271f80b03a33930ff5b91fdda0d5331c3e441296ee4c84190"
+    },
+    {
+      "id": "da70ca16af5b52cb716ff0fee8f7805fadc43df42dbd9ecfdebb287cdc4ed4b2",
+      "path": "sort.js",
+      "start_line": 1,
+      "content_hash": "49e1d2f755d59ed825061cf3d5f4c818fff8f6b82f3e8f6492f96fb1979a60ff"
+    },
+    {
+      "id": "31acd8297a9644f29f9ce870d04f73d0b4ffc37f5c8cc3b60a6633b4463068cb",
+      "path": "unique.go",
+      "start_line": 1,
+      "content_hash": "b111c1b75ef6391cf0d405176c27dc14adce9f437ea020babfbcb6b1f4e9ac5b"
+    }
+  ],
+  "models": [
+    {
+      "candidate": "minilm",
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "8b3219a92973c328a8e22fadcfa821b5dc75636a",
+      "card": {
+        "license": "Apache-2.0",
+        "languages": "English text",
+        "dimensions": 384,
+        "documented_limit": 256,
+        "format": "Same plain text format for query and document"
+      },
+      "experiments": {
+        "source_only": {
+          "quality": {
+            "1": {
+              "precision_at_k": 0.875,
+              "recall_at_k": 0.75,
+              "reciprocal_rank": 0.9166666666666666,
+              "hit_rate_at_k": 0.875,
+              "ndcg_at_k": 0.875
+            },
+            "3": {
+              "precision_at_k": 0.375,
+              "recall_at_k": 0.9375,
+              "reciprocal_rank": 0.9166666666666666,
+              "hit_rate_at_k": 1.0,
+              "ndcg_at_k": 0.8891433990956823
+            },
+            "5": {
+              "precision_at_k": 0.225,
+              "recall_at_k": 0.9375,
+              "reciprocal_rank": 0.9166666666666666,
+              "hit_rate_at_k": 1.0,
+              "ndcg_at_k": 0.8891433990956823
+            }
+          },
+          "thresholds": [
+            {
+              "threshold": null,
+              "unrelated_abstention": 0,
+              "positive_relevant_hit_at_k": 1
+            },
+            {
+              "threshold": 0.2,
+              "unrelated_abstention": 1,
+              "positive_relevant_hit_at_k": 1
+            },
+            {
+              "threshold": 0.35,
+              "unrelated_abstention": 1,
+              "positive_relevant_hit_at_k": 0.75
+            },
+            {
+              "threshold": 0.5,
+              "unrelated_abstention": 1,
+              "positive_relevant_hit_at_k": 0.375
+            }
+          ],
+          "cases": [
+            {
+              "category": "exact_name",
+              "query": "Where is factorial defined?",
+              "relevant": [
+                "7fdb52c6fc18215359c9805ee42238b657ea8ef9b0365987c7999406bd6cc351"
+              ],
+              "ranked": [
+                "7fdb52c6fc18215359c9805ee42238b657ea8ef9b0365987c7999406bd6cc351",
+                "7ef1085f020e2c7cf2b5d4fcdc7feb7291e98d2268241b2361507e5b7763c33b",
+                "75565ae0a7549df2dec732aea65ba945bd554f47bdd5b33980f24f7c6bbefc3d",
+                "225b12f28684dd22eb74af619e4592c35549bc4ca145ded7fc29933d79ebd1ec",
+                "da70ca16af5b52cb716ff0fee8f7805fadc43df42dbd9ecfdebb287cdc4ed4b2",
+                "31acd8297a9644f29f9ce870d04f73d0b4ffc37f5c8cc3b60a6633b4463068cb",
+                "41b64d1a0cce066f9f66397e25a1a047b01126fe404bb0f51304c027831c8d0b",
+                "17be0ada0556571177919e68d6cc1a6d5b3dfb5715c5c0f96a0b83c6eb05ba88",
+                "b6c4975d50072256cbea7eb859ddc074ab2b9cddc17ea93b64387d7d94e63925",
+                "c545b76ce75d42e253d4012701273a060277a25d4ab6197efbadfafb0e11ed2d",
+                "16632f0a741610e1ab5f82287112b7c96324839aefc7ad2e5e682f62f8facef1",
+                "82ec4265d2cc5fd8555d6ed06d355300ee5d5c5129ee9c3ae71a8e488a1f89d1"
+              ],
+              "scores": [
+                0.6320615404179009,
+                0.12568890378619663,
+                0.12568890378619663,
+                0.12480892896201536,
+                0.09395756057614739,
+                0.038457014024446706,
+                0.03565227865914205,
+                0.03031597490509915,
+                0.024173182477268948,
+                -0.0021999357632011248,
+                -0.012480270988035376,
+                -0.022662157424221924
+              ]
+            },
+            {
+              "category": "synonym",
+              "query": "Which function deserializes a JSON file from disk?",
+              "relevant": [
+                "17be0ada0556571177919e68d6cc1a6d5b3dfb5715c5c0f96a0b83c6eb05ba88"
+              ],
+              "ranked": [
+                "17be0ada0556571177919e68d6cc1a6d5b3dfb5715c5c0f96a0b83c6eb05ba88",
+                "41b64d1a0cce066f9f66397e25a1a047b01126fe404bb0f51304c027831c8d0b",
+                "225b12f28684dd22eb74af619e4592c35549bc4ca145ded7fc29933d79ebd1ec",
+                "da70ca16af5b52cb716ff0fee8f7805fadc43df42dbd9ecfdebb287cdc4ed4b2",
+                "31acd8297a9644f29f9ce870d04f73d0b4ffc37f5c8cc3b60a6633b4463068cb",
+                "7ef1085f020e2c7cf2b5d4fcdc7feb7291e98d2268241b2361507e5b7763c33b",
+                "75565ae0a7549df2dec732aea65ba945bd554f47bdd5b33980f24f7c6bbefc3d",
+                "7fdb52c6fc18215359c9805ee42238b657ea8ef9b0365987c7999406bd6cc351",
+                "b6c4975d50072256cbea7eb859ddc074ab2b9cddc17ea93b64387d7d94e63925",
+                "16632f0a741610e1ab5f82287112b7c96324839aefc7ad2e5e682f62f8facef1",
+                "82ec4265d2cc5fd8555d6ed06d355300ee5d5c5129ee9c3ae71a8e488a1f89d1",
+                "c545b76ce75d42e253d4012701273a060277a25d4ab6197efbadfafb0e11ed2d"
+              ],
+              "scores": [
+                0.46416766208937094,
+                0.43911983823623724,
+                0.20685326931182663,
+                0.09762846265453558,
+                0.09739762112970206,
+                0.036474096907220185,
+                0.036474096907220185,
+                0.028618925011275578,
+                -0.06912730794522648,
+                -0.07344847667302608,
+                -0.08179206429885272,
+                -0.08627180207886458
+              ]
+            },
+            {
+              "category": "large_function",
+              "query": "Where is the subscription renewal deadline set?",
+              "relevant": [
+                "c545b76ce75d42e253d4012701273a060277a25d4ab6197efbadfafb0e11ed2d"
+              ],
+              "ranked": [
+                "c545b76ce75d42e253d4012701273a060277a25d4ab6197efbadfafb0e11ed2d",
+                "82ec4265d2cc5fd8555d6ed06d355300ee5d5c5129ee9c3ae71a8e488a1f89d1",
+                "16632f0a741610e1ab5f82287112b7c96324839aefc7ad2e5e682f62f8facef1",
+                "b6c4975d50072256cbea7eb859ddc074ab2b9cddc17ea93b64387d7d94e63925",
+                "7ef1085f020e2c7cf2b5d4fcdc7feb7291e98d2268241b2361507e5b7763c33b",
+                "75565ae0a7549df2dec732aea65ba945bd554f47bdd5b33980f24f7c6bbefc3d",
+                "225b12f28684dd22eb74af619e4592c35549bc4ca145ded7fc29933d79ebd1ec",
+                "17be0ada0556571177919e68d6cc1a6d5b3dfb5715c5c0f96a0b83c6eb05ba88",
+                "31acd8297a9644f29f9ce870d04f73d0b4ffc37f5c8cc3b60a6633b4463068cb",
+                "da70ca16af5b52cb716ff0fee8f7805fadc43df42dbd9ecfdebb287cdc4ed4b2",
+                "7fdb52c6fc18215359c9805ee42238b657ea8ef9b0365987c7999406bd6cc351",
+                "41b64d1a0cce066f9f66397e25a1a047b01126fe404bb0f51304c027831c8d0b"
+              ],
+              "scores": [
+                0.5263159533951226,
+                0.24047806848608377,
+                0.23510319133906044,
+                0.22868052071519446,
+                0.05543595866118968,
+                0.05543595866118968,
+                0.03899382304840016,
+                0.022989498961951807,
+                0.021266565740270197,
+                0.00893593078634114,
+                0.006085423846585347,
+                -0.027534784296127063
+              ]
+            },
+            {
+              "category": "duplicate_code",
+              "query": "Where is the sales discount applied?",
+              "relevant": [
+                "7ef1085f020e2c7cf2b5d4fcdc7feb7291e98d2268241b2361507e5b7763c33b"
+              ],
+              "ranked": [
+                "7ef1085f020e2c7cf2b5d4fcdc7feb7291e98d2268241b2361507e5b7763c33b",
+                "75565ae0a7549df2dec732aea65ba945bd554f47bdd5b33980f24f7c6bbefc3d",
+                "c545b76ce75d42e253d4012701273a060277a25d4ab6197efbadfafb0e11ed2d",
+                "7fdb52c6fc18215359c9805ee42238b657ea8ef9b0365987c7999406bd6cc351",
+                "b6c4975d50072256cbea7eb859ddc074ab2b9cddc17ea93b64387d7d94e63925",
+                "da70ca16af5b52cb716ff0fee8f7805fadc43df42dbd9ecfdebb287cdc4ed4b2",
+                "225b12f28684dd22eb74af619e4592c35549bc4ca145ded7fc29933d79ebd1ec",
+                "16632f0a741610e1ab5f82287112b7c96324839aefc7ad2e5e682f62f8facef1",
+                "82ec4265d2cc5fd8555d6ed06d355300ee5d5c5129ee9c3ae71a8e488a1f89d1",
+                "31acd8297a9644f29f9ce870d04f73d0b4ffc37f5c8cc3b60a6633b4463068cb",
+                "17be0ada0556571177919e68d6cc1a6d5b3dfb5715c5c0f96a0b83c6eb05ba88",
+                "41b64d1a0cce066f9f66397e25a1a047b01126fe404bb0f51304c027831c8d0b"
+              ],
+              "scores": [
+                0.27501640900235513,
+                0.27501640900235513,
+                0.12702226194502914,
+                0.10808783477437421,
+                0.10772508285758306,
+                0.10402718398344227,
+                0.0854587657406073,
+                0.07002859715154494,
+                0.06585294914775007,
+                0.006201378211315724,
+                -0.03241284620746445,
+                -0.062467659601768574
+              ]
+            },
+            {
+              "category": "unrelated",
+              "query": "How does the application render a 3D terrain mesh?",
+              "relevant": [],
+              "ranked": [
+                "41b64d1a0cce066f9f66397e25a1a047b01126fe404bb0f51304c027831c8d0b",
+                "7fdb52c6fc18215359c9805ee42238b657ea8ef9b0365987c7999406bd6cc351",
+                "17be0ada0556571177919e68d6cc1a6d5b3dfb5715c5c0f96a0b83c6eb05ba88",
+                "7ef1085f020e2c7cf2b5d4fcdc7feb7291e98d2268241b2361507e5b7763c33b",
+                "75565ae0a7549df2dec732aea65ba945bd554f47bdd5b33980f24f7c6bbefc3d",
+                "31acd8297a9644f29f9ce870d04f73d0b4ffc37f5c8cc3b60a6633b4463068cb",
+                "da70ca16af5b52cb716ff0fee8f7805fadc43df42dbd9ecfdebb287cdc4ed4b2",
+                "225b12f28684dd22eb74af619e4592c35549bc4ca145ded7fc29933d79ebd1ec",
+                "c545b76ce75d42e253d4012701273a060277a25d4ab6197efbadfafb0e11ed2d",
+                "82ec4265d2cc5fd8555d6ed06d355300ee5d5c5129ee9c3ae71a8e488a1f89d1",
+                "16632f0a741610e1ab5f82287112b7c96324839aefc7ad2e5e682f62f8facef1",
+                "b6c4975d50072256cbea7eb859ddc074ab2b9cddc17ea93b64387d7d94e63925"
+              ],
+              "scores": [
+                0.06396509916274812,
+                0.035893642386838454,
+                0.03205848624638633,
+                0.013998952437412573,
+                0.013998952437412573,
+                -0.0025150028090330056,
+                -0.04907223292624107,
+                -0.04952315393918303,
+                -0.09959079100740162,
+                -0.1218244264049257,
+                -0.12466199663388931,
+                -0.1461267012440008
+              ]
+            },
+            {
+              "category": "multiple_chunks",
+              "query": "Which functions read and write JSON files?",
+              "relevant": [
+                "17be0ada0556571177919e68d6cc1a6d5b3dfb5715c5c0f96a0b83c6eb05ba88",
+                "41b64d1a0cce066f9f66397e25a1a047b01126fe404bb0f51304c027831c8d0b"
+              ],
+              "ranked": [
+                "17be0ada0556571177919e68d6cc1a6d5b3dfb5715c5c0f96a0b83c6eb05ba88",
+                "41b64d1a0cce066f9f66397e25a1a047b01126fe404bb0f51304c027831c8d0b",
+                "225b12f28684dd22eb74af619e4592c35549bc4ca145ded7fc29933d79ebd1ec",
+                "da70ca16af5b52cb716ff0fee8f7805fadc43df42dbd9ecfdebb287cdc4ed4b2",
+                "31acd8297a9644f29f9ce870d04f73d0b4ffc37f5c8cc3b60a6633b4463068cb",
+                "7fdb52c6fc18215359c9805ee42238b657ea8ef9b0365987c7999406bd6cc351",
+                "7ef1085f020e2c7cf2b5d4fcdc7feb7291e98d2268241b2361507e5b7763c33b",
+                "75565ae0a7549df2dec732aea65ba945bd554f47bdd5b33980f24f7c6bbefc3d",
+                "16632f0a741610e1ab5f82287112b7c96324839aefc7ad2e5e682f62f8facef1",
+                "b6c4975d50072256cbea7eb859ddc074ab2b9cddc17ea93b64387d7d94e63925",
+                "82ec4265d2cc5fd8555d6ed06d355300ee5d5c5129ee9c3ae71a8e488a1f89d1",
+                "c545b76ce75d42e253d4012701273a060277a25d4ab6197efbadfafb0e11ed2d"
+              ],
+              "scores": [
+                0.509623370294861,
+                0.48528831688296625,
+                0.2500771653526496,
+                0.1751034633658171,
+                0.07216027114853579,
+                0.03637270681647444,
+                -0.002724022452483641,
+                -0.002724022452483641,
+                -0.04668249113859993,
+                -0.054898562698640054,
+                -0.060483154030609346,
+                -0.08774960533279758
+              ]
+            },
+            {
+              "category": "opaque_name",
+              "query": "Which JavaScript snippet removes duplicate items from an array?",
+              "relevant": [
+                "225b12f28684dd22eb74af619e4592c35549bc4ca145ded7fc29933d79ebd1ec"
+              ],
+              "ranked": [
+                "31acd8297a9644f29f9ce870d04f73d0b4ffc37f5c8cc3b60a6633b4463068cb",
+                "da70ca16af5b52cb716ff0fee8f7805fadc43df42dbd9ecfdebb287cdc4ed4b2",
+                "225b12f28684dd22eb74af619e4592c35549bc4ca145ded7fc29933d79ebd1ec",
+                "82ec4265d2cc5fd8555d6ed06d355300ee5d5c5129ee9c3ae71a8e488a1f89d1",
+                "16632f0a741610e1ab5f82287112b7c96324839aefc7ad2e5e682f62f8facef1",
+                "7fdb52c6fc18215359c9805ee42238b657ea8ef9b0365987c7999406bd6cc351",
+                "b6c4975d50072256cbea7eb859ddc074ab2b9cddc17ea93b64387d7d94e63925",
+                "41b64d1a0cce066f9f66397e25a1a047b01126fe404bb0f51304c027831c8d0b",
+                "c545b76ce75d42e253d4012701273a060277a25d4ab6197efbadfafb0e11ed2d",
+                "17be0ada0556571177919e68d6cc1a6d5b3dfb5715c5c0f96a0b83c6eb05ba88",
+                "7ef1085f020e2c7cf2b5d4fcdc7feb7291e98d2268241b2361507e5b7763c33b",
+                "75565ae0a7549df2dec732aea65ba945bd554f47bdd5b33980f24f7c6bbefc3d"
+              ],
+              "scores": [
+                0.4419509665327908,
+                0.32684396120206194,
+                0.2400695040744288,
+                0.05771418434211269,
+                0.042286231902302095,
+                0.036893855954858466,
+                -0.00022558831846619657,
+                -0.013091911190502337,
+                -0.017172366287704792,
+                -0.03410262994742778,
+                -0.04389114601362696,
+                -0.04389114601362696
+              ]
+            },
+            {
+              "category": "similar_purpose",
+              "query": "Which JavaScript routine puts array items in lexical order?",
+              "relevant": [
+                "da70ca16af5b52cb716ff0fee8f7805fadc43df42dbd9ecfdebb287cdc4ed4b2"
+              ],
+              "ranked": [
+                "da70ca16af5b52cb716ff0fee8f7805fadc43df42dbd9ecfdebb287cdc4ed4b2",
+                "225b12f28684dd22eb74af619e4592c35549bc4ca145ded7fc29933d79ebd1ec",
+                "31acd8297a9644f29f9ce870d04f73d0b4ffc37f5c8cc3b60a6633b4463068cb",
+                "7fdb52c6fc18215359c9805ee42238b657ea8ef9b0365987c7999406bd6cc351",
+                "17be0ada0556571177919e68d6cc1a6d5b3dfb5715c5c0f96a0b83c6eb05ba88",
+                "41b64d1a0cce066f9f66397e25a1a047b01126fe404bb0f51304c027831c8d0b",
+                "7ef1085f020e2c7cf2b5d4fcdc7feb7291e98d2268241b2361507e5b7763c33b",
+                "75565ae0a7549df2dec732aea65ba945bd554f47bdd5b33980f24f7c6bbefc3d",
+                "82ec4265d2cc5fd8555d6ed06d355300ee5d5c5129ee9c3ae71a8e488a1f89d1",
+                "16632f0a741610e1ab5f82287112b7c96324839aefc7ad2e5e682f62f8facef1",
+                "b6c4975d50072256cbea7eb859ddc074ab2b9cddc17ea93b64387d7d94e63925",
+                "c545b76ce75d42e253d4012701273a060277a25d4ab6197efbadfafb0e11ed2d"
+              ],
+              "scores": [
+                0.44162100926814996,
+                0.23751076583578234,
+                0.2118672146323766,
+                0.08710595432177355,
+                0.023761258347782293,
+                0.014359937743493631,
+                -0.006946322598308864,
+                -0.006946322598308864,
+                -0.012065764853773227,
+                -0.021456420266151216,
+                -0.034864623262363226,
+                -0.06517035916542688
+              ]
+            },
+            {
+              "category": "cross_language",
+              "query": "Show both implementations that discard repeated values.",
+              "relevant": [
+                "225b12f28684dd22eb74af619e4592c35549bc4ca145ded7fc29933d79ebd1ec",
+                "31acd8297a9644f29f9ce870d04f73d0b4ffc37f5c8cc3b60a6633b4463068cb"
+              ],
+              "ranked": [
+                "31acd8297a9644f29f9ce870d04f73d0b4ffc37f5c8cc3b60a6633b4463068cb",
+                "82ec4265d2cc5fd8555d6ed06d355300ee5d5c5129ee9c3ae71a8e488a1f89d1",
+                "16632f0a741610e1ab5f82287112b7c96324839aefc7ad2e5e682f62f8facef1",
+                "7ef1085f020e2c7cf2b5d4fcdc7feb7291e98d2268241b2361507e5b7763c33b",
+                "75565ae0a7549df2dec732aea65ba945bd554f47bdd5b33980f24f7c6bbefc3d",
+                "b6c4975d50072256cbea7eb859ddc074ab2b9cddc17ea93b64387d7d94e63925",
+                "da70ca16af5b52cb716ff0fee8f7805fadc43df42dbd9ecfdebb287cdc4ed4b2",
+                "c545b76ce75d42e253d4012701273a060277a25d4ab6197efbadfafb0e11ed2d",
+                "225b12f28684dd22eb74af619e4592c35549bc4ca145ded7fc29933d79ebd1ec",
+                "41b64d1a0cce066f9f66397e25a1a047b01126fe404bb0f51304c027831c8d0b",
+                "7fdb52c6fc18215359c9805ee42238b657ea8ef9b0365987c7999406bd6cc351",
+                "17be0ada0556571177919e68d6cc1a6d5b3dfb5715c5c0f96a0b83c6eb05ba88"
+              ],
+              "scores": [
+                0.47169716505346626,
+                0.14408426911473493,
+                0.14061708889337612,
+                0.12237435387497882,
+                0.12237435387497882,
+                0.11586963112402646,
+                0.11385776635587415,
+                0.10747989663635922,
+                0.0695304279424097,
+                0.019627011380759046,
+                -0.004181886323447513,
+                -0.04399841267782572
+              ]
+            },
+            {
+              "category": "unrelated",
+              "query": "Where does this program decode an MP3 audio stream?",
+              "relevant": [],
+              "ranked": [
+                "17be0ada0556571177919e68d6cc1a6d5b3dfb5715c5c0f96a0b83c6eb05ba88",
+                "41b64d1a0cce066f9f66397e25a1a047b01126fe404bb0f51304c027831c8d0b",
+                "b6c4975d50072256cbea7eb859ddc074ab2b9cddc17ea93b64387d7d94e63925",
+                "c545b76ce75d42e253d4012701273a060277a25d4ab6197efbadfafb0e11ed2d",
+                "82ec4265d2cc5fd8555d6ed06d355300ee5d5c5129ee9c3ae71a8e488a1f89d1",
+                "16632f0a741610e1ab5f82287112b7c96324839aefc7ad2e5e682f62f8facef1",
+                "225b12f28684dd22eb74af619e4592c35549bc4ca145ded7fc29933d79ebd1ec",
+                "7fdb52c6fc18215359c9805ee42238b657ea8ef9b0365987c7999406bd6cc351",
+                "da70ca16af5b52cb716ff0fee8f7805fadc43df42dbd9ecfdebb287cdc4ed4b2",
+                "31acd8297a9644f29f9ce870d04f73d0b4ffc37f5c8cc3b60a6633b4463068cb",
+                "7ef1085f020e2c7cf2b5d4fcdc7feb7291e98d2268241b2361507e5b7763c33b",
+                "75565ae0a7549df2dec732aea65ba945bd554f47bdd5b33980f24f7c6bbefc3d"
+              ],
+              "scores": [
+                0.161310500161183,
+                0.1088902386849014,
+                0.06193839253773849,
+                0.05092395299841913,
+                0.03499097196021362,
+                0.0279010981582343,
+                0.011411450572479503,
+                0.008237696894980214,
+                0.005745346049190397,
+                -0.022580512274761672,
+                -0.03137600189046883,
+                -0.03137600189046883
+              ]
+            }
+          ],
+          "query_median_ms": 25.734200000442797,
+          "query_p95_ms": 31.049804998838223,
+          "retrieval_median_ms": 0.31084999864106067,
+          "raw_float32_bytes": 18432,
+          "model_info": {
+            "name": "sentence-transformers/all-MiniLM-L6-v2",
+            "revision": "8b3219a92973c328a8e22fadcfa821b5dc75636a",
+            "dimensions": 384,
+            "configuration_hash": "ac7dcce6cacc08bab0f8be1a1b26699af42afcc7a65b496b626c4234af8f4120",
+            "max_tokens": 256,
+            "similarity_metric": "cosine",
+            "normalized": true,
+            "preprocessing": "source_only"
+          },
+          "inputs": {
+            "7fdb52c6fc18215359c9805ee42238b657ea8ef9b0365987c7999406bd6cc351": "6aae5317ed2024bfa19638886f79b223b0fd4c0688b6f0bccbdf758baf1a8f80",
+            "17be0ada0556571177919e68d6cc1a6d5b3dfb5715c5c0f96a0b83c6eb05ba88": "0f6d235eacb2f6b1aab4a77498643ff46a824c9ac1d8d83212227158f0f4ecdb",
+            "41b64d1a0cce066f9f66397e25a1a047b01126fe404bb0f51304c027831c8d0b": "4d9ea5956234b7d30f01f6116c1c8203f827d01d7e542ca761f1504168952f4c",
+            "7ef1085f020e2c7cf2b5d4fcdc7feb7291e98d2268241b2361507e5b7763c33b": "fc60e9a9687fdcfca27787b38d113ed0944a15c0acb2043ee7e4a0431609eaef",
+            "75565ae0a7549df2dec732aea65ba945bd554f47bdd5b33980f24f7c6bbefc3d": "fc60e9a9687fdcfca27787b38d113ed0944a15c0acb2043ee7e4a0431609eaef",
+            "b6c4975d50072256cbea7eb859ddc074ab2b9cddc17ea93b64387d7d94e63925": "7e22c92c56d4f8ba36775d4f364c64dcf57bce736fe57e1efd391e2cbec25289",
+            "16632f0a741610e1ab5f82287112b7c96324839aefc7ad2e5e682f62f8facef1": "78f9d8728501c6ad9c8a20eaf4802f586a4900fb3e7b5da18bf09798eb2cbb8a",
+            "82ec4265d2cc5fd8555d6ed06d355300ee5d5c5129ee9c3ae71a8e488a1f89d1": "fc8aae369137c473959f626be12282ca44998ab0410b9a29ba6b64f7b37ae05e",
+            "c545b76ce75d42e253d4012701273a060277a25d4ab6197efbadfafb0e11ed2d": "2dd590de4bbb512409836b609286436c80994e93073d1829fa34508cca725d31",
+            "225b12f28684dd22eb74af619e4592c35549bc4ca145ded7fc29933d79ebd1ec": "1f106d3a799bfd4d4612610af998ba44246ace029a061c833f2e9c87fa87136a",
+            "da70ca16af5b52cb716ff0fee8f7805fadc43df42dbd9ecfdebb287cdc4ed4b2": "6bca2a99c02e712cef7f5c8544bacafd949fc16af0116625e0c8f0e07bf2f2c6",
+            "31acd8297a9644f29f9ce870d04f73d0b4ffc37f5c8cc3b60a6633b4463068cb": "4b81ffa82a0b1a3a14aa1aed01fe41fa970da83a0f75cf11bbc90ce70f21613d"
+          },
+          "throughput": [
+            {
+              "batch_size": 1,
+              "documents": 16,
+              "documents_per_second": 19.442248077926493,
+              "process_rss_mib": 553.08,
+              "cuda_peak_allocated_mib": null
+            },
+            {
+              "batch_size": 8,
+              "documents": 16,
+              "documents_per_second": 16.256985550510542,
+              "process_rss_mib": 577.41,
+              "cuda_peak_allocated_mib": null
+            },
+            {
+              "batch_size": 16,
+              "documents": 16,
+              "documents_per_second": 14.58735207281496,
+              "process_rss_mib": 597.25,
+              "cuda_peak_allocated_mib": null
+            },
+            {
+              "batch_size": 32,
+              "documents": 32,
+              "documents_per_second": 14.887201073183446,
+              "process_rss_mib": 669.09,
+              "cuda_peak_allocated_mib": null
+            },
+            {
+              "batch_size": 64,
+              "documents": 64,
+              "documents_per_second": 14.373987574365318,
+              "process_rss_mib": 720.2,
+              "cuda_peak_allocated_mib": null
+            }
+          ]
+        },
+        "contextual": {
+          "quality": {
+            "1": {
+              "precision_at_k": 0.875,
+              "recall_at_k": 0.75,
+              "reciprocal_rank": 0.9375,
+              "hit_rate_at_k": 0.875,
+              "ndcg_at_k": 0.875
+            },
+            "3": {
+              "precision_at_k": 0.41666666666666663,
+              "recall_at_k": 1.0,
+              "reciprocal_rank": 0.9375,
+              "hit_rate_at_k": 1.0,
+              "ndcg_at_k": 0.9538662191964322
+            },
+            "5": {
+              "precision_at_k": 0.25,
+              "recall_at_k": 1.0,
+              "reciprocal_rank": 0.9375,
+              "hit_rate_at_k": 1.0,
+              "ndcg_at_k": 0.9538662191964322
+            }
+          },
+          "thresholds": [
+            {
+              "threshold": null,
+              "unrelated_abstention": 0,
+              "positive_relevant_hit_at_k": 1
+            },
+            {
+              "threshold": 0.2,
+              "unrelated_abstention": 0.5,
+              "positive_relevant_hit_at_k": 1
+            },
+            {
+              "threshold": 0.35,
+              "unrelated_abstention": 1,
+              "positive_relevant_hit_at_k": 1
+            },
+            {
+              "threshold": 0.5,
+              "unrelated_abstention": 1,
+              "positive_relevant_hit_at_k": 0.625
+            }
+          ],
+          "cases": [
+            {
+              "category": "exact_name",
+              "query": "Where is factorial defined?",
+              "relevant": [
+                "7fdb52c6fc18215359c9805ee42238b657ea8ef9b0365987c7999406bd6cc351"
+              ],
+              "ranked": [
+                "7fdb52c6fc18215359c9805ee42238b657ea8ef9b0365987c7999406bd6cc351",
+                "7ef1085f020e2c7cf2b5d4fcdc7feb7291e98d2268241b2361507e5b7763c33b",
+                "225b12f28684dd22eb74af619e4592c35549bc4ca145ded7fc29933d79ebd1ec",
+                "75565ae0a7549df2dec732aea65ba945bd554f47bdd5b33980f24f7c6bbefc3d",
+                "da70ca16af5b52cb716ff0fee8f7805fadc43df42dbd9ecfdebb287cdc4ed4b2",
+                "c545b76ce75d42e253d4012701273a060277a25d4ab6197efbadfafb0e11ed2d",
+                "b6c4975d50072256cbea7eb859ddc074ab2b9cddc17ea93b64387d7d94e63925",
+                "17be0ada0556571177919e68d6cc1a6d5b3dfb5715c5c0f96a0b83c6eb05ba88",
+                "41b64d1a0cce066f9f66397e25a1a047b01126fe404bb0f51304c027831c8d0b",
+                "31acd8297a9644f29f9ce870d04f73d0b4ffc37f5c8cc3b60a6633b4463068cb",
+                "16632f0a741610e1ab5f82287112b7c96324839aefc7ad2e5e682f62f8facef1",
+                "82ec4265d2cc5fd8555d6ed06d355300ee5d5c5129ee9c3ae71a8e488a1f89d1"
+              ],
+              "scores": [
+                0.6118698755454524,
+                0.1305128326257467,
+                0.11742746071057844,
+                0.08966408321087584,
+                0.058576512203550334,
+                0.04214332632655335,
+                0.0406532651242285,
+                0.03898908900139602,
+                0.03292852795351772,
+                0.023899381480127487,
+                0.023850602737716754,
+                0.014770358863649392
+              ]
+            },
+            {
+              "category": "synonym",
+              "query": "Which function deserializes a JSON file from disk?",
+              "relevant": [
+                "17be0ada0556571177919e68d6cc1a6d5b3dfb5715c5c0f96a0b83c6eb05ba88"
+              ],
+              "ranked": [
+                "17be0ada0556571177919e68d6cc1a6d5b3dfb5715c5c0f96a0b83c6eb05ba88",
+                "41b64d1a0cce066f9f66397e25a1a047b01126fe404bb0f51304c027831c8d0b",
+                "225b12f28684dd22eb74af619e4592c35549bc4ca145ded7fc29933d79ebd1ec",
+                "31acd8297a9644f29f9ce870d04f73d0b4ffc37f5c8cc3b60a6633b4463068cb",
+                "da70ca16af5b52cb716ff0fee8f7805fadc43df42dbd9ecfdebb287cdc4ed4b2",
+                "7fdb52c6fc18215359c9805ee42238b657ea8ef9b0365987c7999406bd6cc351",
+                "7ef1085f020e2c7cf2b5d4fcdc7feb7291e98d2268241b2361507e5b7763c33b",
+                "75565ae0a7549df2dec732aea65ba945bd554f47bdd5b33980f24f7c6bbefc3d",
+                "82ec4265d2cc5fd8555d6ed06d355300ee5d5c5129ee9c3ae71a8e488a1f89d1",
+                "16632f0a741610e1ab5f82287112b7c96324839aefc7ad2e5e682f62f8facef1",
+                "b6c4975d50072256cbea7eb859ddc074ab2b9cddc17ea93b64387d7d94e63925",
+                "c545b76ce75d42e253d4012701273a060277a25d4ab6197efbadfafb0e11ed2d"
+              ],
+              "scores": [
+                0.5218787241681243,
+                0.511976095694916,
+                0.28080176414311675,
+                0.1576187976602965,
+                0.15378488174885666,
+                0.09336955380169788,
+                0.09116683844972516,
+                0.03543200898527388,
+                0.007481736502200341,
+                0.005590156033345356,
+                0.0018309340665478295,
+                0.0010724515285589658
+              ]
+            },
+            {
+              "category": "large_function",
+              "query": "Where is the subscription renewal deadline set?",
+              "relevant": [
+                "c545b76ce75d42e253d4012701273a060277a25d4ab6197efbadfafb0e11ed2d"
+              ],
+              "ranked": [
+                "c545b76ce75d42e253d4012701273a060277a25d4ab6197efbadfafb0e11ed2d",
+                "82ec4265d2cc5fd8555d6ed06d355300ee5d5c5129ee9c3ae71a8e488a1f89d1",
+                "16632f0a741610e1ab5f82287112b7c96324839aefc7ad2e5e682f62f8facef1",
+                "b6c4975d50072256cbea7eb859ddc074ab2b9cddc17ea93b64387d7d94e63925",
+                "7ef1085f020e2c7cf2b5d4fcdc7feb7291e98d2268241b2361507e5b7763c33b",
+                "75565ae0a7549df2dec732aea65ba945bd554f47bdd5b33980f24f7c6bbefc3d",
+                "225b12f28684dd22eb74af619e4592c35549bc4ca145ded7fc29933d79ebd1ec",
+                "7fdb52c6fc18215359c9805ee42238b657ea8ef9b0365987c7999406bd6cc351",
+                "da70ca16af5b52cb716ff0fee8f7805fadc43df42dbd9ecfdebb287cdc4ed4b2",
+                "17be0ada0556571177919e68d6cc1a6d5b3dfb5715c5c0f96a0b83c6eb05ba88",
+                "31acd8297a9644f29f9ce870d04f73d0b4ffc37f5c8cc3b60a6633b4463068cb",
+                "41b64d1a0cce066f9f66397e25a1a047b01126fe404bb0f51304c027831c8d0b"
+              ],
+              "scores": [
+                0.5582101547244817,
+                0.27801444980366713,
+                0.27618827532350204,
+                0.2563108478389576,
+                0.09772888063781388,
+                0.047827314251754745,
+                0.04745586301807097,
+                0.022702742374384223,
+                0.007756572311073522,
+                -0.002669860583801066,
+                -0.0048417746153781045,
+                -0.03844192497842967
+              ]
+            },
+            {
+              "category": "duplicate_code",
+              "query": "Where is the sales discount applied?",
+              "relevant": [
+                "7ef1085f020e2c7cf2b5d4fcdc7feb7291e98d2268241b2361507e5b7763c33b"
+              ],
+              "ranked": [
+                "7ef1085f020e2c7cf2b5d4fcdc7feb7291e98d2268241b2361507e5b7763c33b",
+                "c545b76ce75d42e253d4012701273a060277a25d4ab6197efbadfafb0e11ed2d",
+                "75565ae0a7549df2dec732aea65ba945bd554f47bdd5b33980f24f7c6bbefc3d",
+                "225b12f28684dd22eb74af619e4592c35549bc4ca145ded7fc29933d79ebd1ec",
+                "b6c4975d50072256cbea7eb859ddc074ab2b9cddc17ea93b64387d7d94e63925",
+                "16632f0a741610e1ab5f82287112b7c96324839aefc7ad2e5e682f62f8facef1",
+                "82ec4265d2cc5fd8555d6ed06d355300ee5d5c5129ee9c3ae71a8e488a1f89d1",
+                "7fdb52c6fc18215359c9805ee42238b657ea8ef9b0365987c7999406bd6cc351",
+                "da70ca16af5b52cb716ff0fee8f7805fadc43df42dbd9ecfdebb287cdc4ed4b2",
+                "31acd8297a9644f29f9ce870d04f73d0b4ffc37f5c8cc3b60a6633b4463068cb",
+                "17be0ada0556571177919e68d6cc1a6d5b3dfb5715c5c0f96a0b83c6eb05ba88",
+                "41b64d1a0cce066f9f66397e25a1a047b01126fe404bb0f51304c027831c8d0b"
+              ],
+              "scores": [
+                0.5603642220905503,
+                0.17139663369114536,
+                0.13983418841394782,
+                0.13237005610876573,
+                0.11994164919510157,
+                0.11643322937453342,
+                0.11483211341369803,
+                0.08407581203952448,
+                0.0711297220547316,
+                -0.015614056247431138,
+                -0.0368580299941452,
+                -0.05203861010521691
+              ]
+            },
+            {
+              "category": "unrelated",
+              "query": "How does the application render a 3D terrain mesh?",
+              "relevant": [],
+              "ranked": [
+                "75565ae0a7549df2dec732aea65ba945bd554f47bdd5b33980f24f7c6bbefc3d",
+                "41b64d1a0cce066f9f66397e25a1a047b01126fe404bb0f51304c027831c8d0b",
+                "7fdb52c6fc18215359c9805ee42238b657ea8ef9b0365987c7999406bd6cc351",
+                "17be0ada0556571177919e68d6cc1a6d5b3dfb5715c5c0f96a0b83c6eb05ba88",
+                "7ef1085f020e2c7cf2b5d4fcdc7feb7291e98d2268241b2361507e5b7763c33b",
+                "31acd8297a9644f29f9ce870d04f73d0b4ffc37f5c8cc3b60a6633b4463068cb",
+                "da70ca16af5b52cb716ff0fee8f7805fadc43df42dbd9ecfdebb287cdc4ed4b2",
+                "225b12f28684dd22eb74af619e4592c35549bc4ca145ded7fc29933d79ebd1ec",
+                "c545b76ce75d42e253d4012701273a060277a25d4ab6197efbadfafb0e11ed2d",
+                "82ec4265d2cc5fd8555d6ed06d355300ee5d5c5129ee9c3ae71a8e488a1f89d1",
+                "16632f0a741610e1ab5f82287112b7c96324839aefc7ad2e5e682f62f8facef1",
+                "b6c4975d50072256cbea7eb859ddc074ab2b9cddc17ea93b64387d7d94e63925"
+              ],
+              "scores": [
+                0.06724315036438355,
+                0.057909538406201624,
+                0.04364353223257015,
+                0.04152219049581619,
+                0.01854941958624689,
+                0.007181897614591387,
+                -0.014998645849197,
+                -0.01796073701562551,
+                -0.12589169776457976,
+                -0.14989045591516081,
+                -0.15216338541780108,
+                -0.15385746228090902
+              ]
+            },
+            {
+              "category": "multiple_chunks",
+              "query": "Which functions read and write JSON files?",
+              "relevant": [
+                "17be0ada0556571177919e68d6cc1a6d5b3dfb5715c5c0f96a0b83c6eb05ba88",
+                "41b64d1a0cce066f9f66397e25a1a047b01126fe404bb0f51304c027831c8d0b"
+              ],
+              "ranked": [
+                "17be0ada0556571177919e68d6cc1a6d5b3dfb5715c5c0f96a0b83c6eb05ba88",
+                "41b64d1a0cce066f9f66397e25a1a047b01126fe404bb0f51304c027831c8d0b",
+                "225b12f28684dd22eb74af619e4592c35549bc4ca145ded7fc29933d79ebd1ec",
+                "da70ca16af5b52cb716ff0fee8f7805fadc43df42dbd9ecfdebb287cdc4ed4b2",
+                "31acd8297a9644f29f9ce870d04f73d0b4ffc37f5c8cc3b60a6633b4463068cb",
+                "7fdb52c6fc18215359c9805ee42238b657ea8ef9b0365987c7999406bd6cc351",
+                "75565ae0a7549df2dec732aea65ba945bd554f47bdd5b33980f24f7c6bbefc3d",
+                "7ef1085f020e2c7cf2b5d4fcdc7feb7291e98d2268241b2361507e5b7763c33b",
+                "16632f0a741610e1ab5f82287112b7c96324839aefc7ad2e5e682f62f8facef1",
+                "82ec4265d2cc5fd8555d6ed06d355300ee5d5c5129ee9c3ae71a8e488a1f89d1",
+                "b6c4975d50072256cbea7eb859ddc074ab2b9cddc17ea93b64387d7d94e63925",
+                "c545b76ce75d42e253d4012701273a060277a25d4ab6197efbadfafb0e11ed2d"
+              ],
+              "scores": [
+                0.5712592542254421,
+                0.555566523516455,
+                0.3592814901311439,
+                0.28017209157201534,
+                0.14516888140048184,
+                0.13663777483373357,
+                0.09893063573369949,
+                0.08368392828755247,
+                0.0038091018383089904,
+                0.002782143305530632,
+                -0.0003933799886220563,
+                -0.023873748246545545
+              ]
+            },
+            {
+              "category": "opaque_name",
+              "query": "Which JavaScript snippet removes duplicate items from an array?",
+              "relevant": [
+                "225b12f28684dd22eb74af619e4592c35549bc4ca145ded7fc29933d79ebd1ec"
+              ],
+              "ranked": [
+                "31acd8297a9644f29f9ce870d04f73d0b4ffc37f5c8cc3b60a6633b4463068cb",
+                "225b12f28684dd22eb74af619e4592c35549bc4ca145ded7fc29933d79ebd1ec",
+                "da70ca16af5b52cb716ff0fee8f7805fadc43df42dbd9ecfdebb287cdc4ed4b2",
+                "7fdb52c6fc18215359c9805ee42238b657ea8ef9b0365987c7999406bd6cc351",
+                "82ec4265d2cc5fd8555d6ed06d355300ee5d5c5129ee9c3ae71a8e488a1f89d1",
+                "16632f0a741610e1ab5f82287112b7c96324839aefc7ad2e5e682f62f8facef1",
+                "b6c4975d50072256cbea7eb859ddc074ab2b9cddc17ea93b64387d7d94e63925",
+                "41b64d1a0cce066f9f66397e25a1a047b01126fe404bb0f51304c027831c8d0b",
+                "c545b76ce75d42e253d4012701273a060277a25d4ab6197efbadfafb0e11ed2d",
+                "17be0ada0556571177919e68d6cc1a6d5b3dfb5715c5c0f96a0b83c6eb05ba88",
+                "7ef1085f020e2c7cf2b5d4fcdc7feb7291e98d2268241b2361507e5b7763c33b",
+                "75565ae0a7549df2dec732aea65ba945bd554f47bdd5b33980f24f7c6bbefc3d"
+              ],
+              "scores": [
+                0.40012063525308095,
+                0.35908698646700965,
+                0.3097502190774397,
+                0.0315341463442055,
+                -0.009527971837414951,
+                -0.01595788489734426,
+                -0.01763566595935748,
+                -0.04989126869461092,
+                -0.06183337818695766,
+                -0.06484204905645907,
+                -0.0745481755453548,
+                -0.1404994293671929
+              ]
+            },
+            {
+              "category": "similar_purpose",
+              "query": "Which JavaScript routine puts array items in lexical order?",
+              "relevant": [
+                "da70ca16af5b52cb716ff0fee8f7805fadc43df42dbd9ecfdebb287cdc4ed4b2"
+              ],
+              "ranked": [
+                "da70ca16af5b52cb716ff0fee8f7805fadc43df42dbd9ecfdebb287cdc4ed4b2",
+                "225b12f28684dd22eb74af619e4592c35549bc4ca145ded7fc29933d79ebd1ec",
+                "31acd8297a9644f29f9ce870d04f73d0b4ffc37f5c8cc3b60a6633b4463068cb",
+                "7fdb52c6fc18215359c9805ee42238b657ea8ef9b0365987c7999406bd6cc351",
+                "17be0ada0556571177919e68d6cc1a6d5b3dfb5715c5c0f96a0b83c6eb05ba88",
+                "41b64d1a0cce066f9f66397e25a1a047b01126fe404bb0f51304c027831c8d0b",
+                "7ef1085f020e2c7cf2b5d4fcdc7feb7291e98d2268241b2361507e5b7763c33b",
+                "b6c4975d50072256cbea7eb859ddc074ab2b9cddc17ea93b64387d7d94e63925",
+                "82ec4265d2cc5fd8555d6ed06d355300ee5d5c5129ee9c3ae71a8e488a1f89d1",
+                "16632f0a741610e1ab5f82287112b7c96324839aefc7ad2e5e682f62f8facef1",
+                "c545b76ce75d42e253d4012701273a060277a25d4ab6197efbadfafb0e11ed2d",
+                "75565ae0a7549df2dec732aea65ba945bd554f47bdd5b33980f24f7c6bbefc3d"
+              ],
+              "scores": [
+                0.43116255021867156,
+                0.2369600420599375,
+                0.18163687951029892,
+                0.06842499644953179,
+                -0.013505080468030463,
+                -0.02838304018103918,
+                -0.03606346853297495,
+                -0.05082183676107778,
+                -0.06516529719799259,
+                -0.06645249813616913,
+                -0.07576158343300611,
+                -0.07708885814099366
+              ]
+            },
+            {
+              "category": "cross_language",
+              "query": "Show both implementations that discard repeated values.",
+              "relevant": [
+                "225b12f28684dd22eb74af619e4592c35549bc4ca145ded7fc29933d79ebd1ec",
+                "31acd8297a9644f29f9ce870d04f73d0b4ffc37f5c8cc3b60a6633b4463068cb"
+              ],
+              "ranked": [
+                "31acd8297a9644f29f9ce870d04f73d0b4ffc37f5c8cc3b60a6633b4463068cb",
+                "225b12f28684dd22eb74af619e4592c35549bc4ca145ded7fc29933d79ebd1ec",
+                "b6c4975d50072256cbea7eb859ddc074ab2b9cddc17ea93b64387d7d94e63925",
+                "16632f0a741610e1ab5f82287112b7c96324839aefc7ad2e5e682f62f8facef1",
+                "82ec4265d2cc5fd8555d6ed06d355300ee5d5c5129ee9c3ae71a8e488a1f89d1",
+                "7ef1085f020e2c7cf2b5d4fcdc7feb7291e98d2268241b2361507e5b7763c33b",
+                "c545b76ce75d42e253d4012701273a060277a25d4ab6197efbadfafb0e11ed2d",
+                "75565ae0a7549df2dec732aea65ba945bd554f47bdd5b33980f24f7c6bbefc3d",
+                "da70ca16af5b52cb716ff0fee8f7805fadc43df42dbd9ecfdebb287cdc4ed4b2",
+                "7fdb52c6fc18215359c9805ee42238b657ea8ef9b0365987c7999406bd6cc351",
+                "41b64d1a0cce066f9f66397e25a1a047b01126fe404bb0f51304c027831c8d0b",
+                "17be0ada0556571177919e68d6cc1a6d5b3dfb5715c5c0f96a0b83c6eb05ba88"
+              ],
+              "scores": [
+                0.41396352387091573,
+                0.13736621662633824,
+                0.10187687882347295,
+                0.09969634217049535,
+                0.0968936437978171,
+                0.07035349421620568,
+                0.049240027120280846,
+                0.03495020511198325,
+                0.031024537328596218,
+                -0.002623373663725261,
+                -0.01704687929636173,
+                -0.06913862726098668
+              ]
+            },
+            {
+              "category": "unrelated",
+              "query": "Where does this program decode an MP3 audio stream?",
+              "relevant": [],
+              "ranked": [
+                "17be0ada0556571177919e68d6cc1a6d5b3dfb5715c5c0f96a0b83c6eb05ba88",
+                "41b64d1a0cce066f9f66397e25a1a047b01126fe404bb0f51304c027831c8d0b",
+                "c545b76ce75d42e253d4012701273a060277a25d4ab6197efbadfafb0e11ed2d",
+                "b6c4975d50072256cbea7eb859ddc074ab2b9cddc17ea93b64387d7d94e63925",
+                "82ec4265d2cc5fd8555d6ed06d355300ee5d5c5129ee9c3ae71a8e488a1f89d1",
+                "7fdb52c6fc18215359c9805ee42238b657ea8ef9b0365987c7999406bd6cc351",
+                "16632f0a741610e1ab5f82287112b7c96324839aefc7ad2e5e682f62f8facef1",
+                "da70ca16af5b52cb716ff0fee8f7805fadc43df42dbd9ecfdebb287cdc4ed4b2",
+                "225b12f28684dd22eb74af619e4592c35549bc4ca145ded7fc29933d79ebd1ec",
+                "75565ae0a7549df2dec732aea65ba945bd554f47bdd5b33980f24f7c6bbefc3d",
+                "31acd8297a9644f29f9ce870d04f73d0b4ffc37f5c8cc3b60a6633b4463068cb",
+                "7ef1085f020e2c7cf2b5d4fcdc7feb7291e98d2268241b2361507e5b7763c33b"
+              ],
+              "scores": [
+                0.20304169589430757,
+                0.18086208879574817,
+                0.10665595341286412,
+                0.10389899546870626,
+                0.09610282414245007,
+                0.09365193408641377,
+                0.09090410173189639,
+                0.07232301917433907,
+                0.06938401058647031,
+                0.0605410650179872,
+                0.04630212545328522,
+                0.0265951075467555
+              ]
+            }
+          ],
+          "query_median_ms": 25.642600001447136,
+          "query_p95_ms": 30.6715049984632,
+          "retrieval_median_ms": 0.2783500021905638,
+          "raw_float32_bytes": 18432,
+          "model_info": {
+            "name": "sentence-transformers/all-MiniLM-L6-v2",
+            "revision": "8b3219a92973c328a8e22fadcfa821b5dc75636a",
+            "dimensions": 384,
+            "configuration_hash": "a1de3cd1d7969497069d4d52d113f672714a4f2f0325d2bcebcfba995184d2bc",
+            "max_tokens": 256,
+            "similarity_metric": "cosine",
+            "normalized": true,
+            "preprocessing": "contextual"
+          },
+          "inputs": {
+            "7fdb52c6fc18215359c9805ee42238b657ea8ef9b0365987c7999406bd6cc351": "0324cc1101a724fc650856934fcbf36eea5568c9a9683290808657556980739c",
+            "17be0ada0556571177919e68d6cc1a6d5b3dfb5715c5c0f96a0b83c6eb05ba88": "4b150e3b0468da1abc3d6a048f48593e81c8fd0cbeb0557e1cfb460f343ece10",
+            "41b64d1a0cce066f9f66397e25a1a047b01126fe404bb0f51304c027831c8d0b": "f62abc8afec545504487aa967fb3e3cf9e072fabf521897f4d0f1ac5ca8cfe67",
+            "7ef1085f020e2c7cf2b5d4fcdc7feb7291e98d2268241b2361507e5b7763c33b": "7c66f7b10f0589960d9a998bc36ef46f04c4dc8beb277304ea6f79df35ab9168",
+            "75565ae0a7549df2dec732aea65ba945bd554f47bdd5b33980f24f7c6bbefc3d": "223eca4485335ff8bfd47bfa8122f022a846cb3cfc640d132439d91a228458eb",
+            "b6c4975d50072256cbea7eb859ddc074ab2b9cddc17ea93b64387d7d94e63925": "39a836796503cbc75d9068121d245903c36cca59b628d3a17624f69d188b5b15",
+            "16632f0a741610e1ab5f82287112b7c96324839aefc7ad2e5e682f62f8facef1": "cedf6c909eb05e30439c3a699318dde9d4b861455bb954a6ce6389c1ebbe0e56",
+            "82ec4265d2cc5fd8555d6ed06d355300ee5d5c5129ee9c3ae71a8e488a1f89d1": "f9f7cc5250821a73bc746eb8f9e0151fba9e59336c904cbb6fb53ff4cdbe98d4",
+            "c545b76ce75d42e253d4012701273a060277a25d4ab6197efbadfafb0e11ed2d": "5370d163708947930fe86cfa012f75f824188514ec1343537fdb85ad8d274b3a",
+            "225b12f28684dd22eb74af619e4592c35549bc4ca145ded7fc29933d79ebd1ec": "5dd99ee92193a2ac6838cf0c622124f781c8022ec8a0d28bcff0372e897f834d",
+            "da70ca16af5b52cb716ff0fee8f7805fadc43df42dbd9ecfdebb287cdc4ed4b2": "5b88da1aff1e823e4a4b10030ed7d348d93f645feb0a3dd9398cd997526c97ce",
+            "31acd8297a9644f29f9ce870d04f73d0b4ffc37f5c8cc3b60a6633b4463068cb": "060cd26cb3b6419df827fcf76d919625455ac456bbd249b2ea95f244fa6e7d91"
+          },
+          "throughput": [
+            {
+              "batch_size": 1,
+              "documents": 16,
+              "documents_per_second": 19.10889946825518,
+              "process_rss_mib": 708.31,
+              "cuda_peak_allocated_mib": null
+            },
+            {
+              "batch_size": 8,
+              "documents": 16,
+              "documents_per_second": 14.029202837864208,
+              "process_rss_mib": 593.47,
+              "cuda_peak_allocated_mib": null
+            },
+            {
+              "batch_size": 16,
+              "documents": 16,
+              "documents_per_second": 12.36466965658625,
+              "process_rss_mib": 619.07,
+              "cuda_peak_allocated_mib": null
+            },
+            {
+              "batch_size": 32,
+              "documents": 32,
+              "documents_per_second": 12.980437426127992,
+              "process_rss_mib": 653.55,
+              "cuda_peak_allocated_mib": null
+            },
+            {
+              "batch_size": 64,
+              "documents": 64,
+              "documents_per_second": 12.738994484086058,
+              "process_rss_mib": 764.8,
+              "cuda_peak_allocated_mib": null
+            }
+          ]
+        }
+      },
+      "failures": [],
+      "load_ms": 13248.605200002203,
+      "after_load_memory": {
+        "process_rss_mib": 534.58,
+        "cuda_peak_allocated_mib": null
+      }
+    },
+    {
+      "candidate": "jina",
+      "model": "jinaai/jina-code-embeddings-0.5b",
+      "revision": "4db235132dafbe56a8b9c5f59b59795ecf58a4a7",
+      "card": {
+        "license": "CC BY-NC 4.0",
+        "languages": "15+ programming languages",
+        "dimensions": 896,
+        "documented_limit": 32768,
+        "format": "nl2code_query and nl2code_document prompts; benchmark cap 8192"
+      },
+      "experiments": {
+        "source_only": {
+          "quality": {
+            "1": {
+              "precision_at_k": 0.875,
+              "recall_at_k": 0.75,
+              "reciprocal_rank": 0.9375,
+              "hit_rate_at_k": 0.875,
+              "ndcg_at_k": 0.875
+            },
+            "3": {
+              "precision_at_k": 0.41666666666666663,
+              "recall_at_k": 1.0,
+              "reciprocal_rank": 0.9375,
+              "hit_rate_at_k": 1.0,
+              "ndcg_at_k": 0.9538662191964322
+            },
+            "5": {
+              "precision_at_k": 0.25,
+              "recall_at_k": 1.0,
+              "reciprocal_rank": 0.9375,
+              "hit_rate_at_k": 1.0,
+              "ndcg_at_k": 0.9538662191964322
+            }
+          },
+          "thresholds": [
+            {
+              "threshold": null,
+              "unrelated_abstention": 0,
+              "positive_relevant_hit_at_k": 1
+            },
+            {
+              "threshold": 0.2,
+              "unrelated_abstention": 1,
+              "positive_relevant_hit_at_k": 1
+            },
+            {
+              "threshold": 0.35,
+              "unrelated_abstention": 1,
+              "positive_relevant_hit_at_k": 0.875
+            },
+            {
+              "threshold": 0.5,
+              "unrelated_abstention": 1,
+              "positive_relevant_hit_at_k": 0.125
+            }
+          ],
+          "cases": [
+            {
+              "category": "exact_name",
+              "query": "Where is factorial defined?",
+              "relevant": [
+                "7fdb52c6fc18215359c9805ee42238b657ea8ef9b0365987c7999406bd6cc351"
+              ],
+              "ranked": [
+                "7fdb52c6fc18215359c9805ee42238b657ea8ef9b0365987c7999406bd6cc351",
+                "225b12f28684dd22eb74af619e4592c35549bc4ca145ded7fc29933d79ebd1ec",
+                "31acd8297a9644f29f9ce870d04f73d0b4ffc37f5c8cc3b60a6633b4463068cb",
+                "da70ca16af5b52cb716ff0fee8f7805fadc43df42dbd9ecfdebb287cdc4ed4b2",
+                "7ef1085f020e2c7cf2b5d4fcdc7feb7291e98d2268241b2361507e5b7763c33b",
+                "75565ae0a7549df2dec732aea65ba945bd554f47bdd5b33980f24f7c6bbefc3d",
+                "82ec4265d2cc5fd8555d6ed06d355300ee5d5c5129ee9c3ae71a8e488a1f89d1",
+                "16632f0a741610e1ab5f82287112b7c96324839aefc7ad2e5e682f62f8facef1",
+                "b6c4975d50072256cbea7eb859ddc074ab2b9cddc17ea93b64387d7d94e63925",
+                "c545b76ce75d42e253d4012701273a060277a25d4ab6197efbadfafb0e11ed2d",
+                "17be0ada0556571177919e68d6cc1a6d5b3dfb5715c5c0f96a0b83c6eb05ba88",
+                "41b64d1a0cce066f9f66397e25a1a047b01126fe404bb0f51304c027831c8d0b"
+              ],
+              "scores": [
+                0.5843215225196721,
+                0.3105288629421475,
+                0.27909710771435564,
+                0.2513976711787924,
+                0.23537030985005114,
+                0.23537030985005114,
+                0.12801738964934814,
+                0.12631800927343395,
+                0.10268527115062397,
+                0.09852725667157894,
+                0.03260920431498898,
+                0.026895939641352458
+              ]
+            },
+            {
+              "category": "synonym",
+              "query": "Which function deserializes a JSON file from disk?",
+              "relevant": [
+                "17be0ada0556571177919e68d6cc1a6d5b3dfb5715c5c0f96a0b83c6eb05ba88"
+              ],
+              "ranked": [
+                "17be0ada0556571177919e68d6cc1a6d5b3dfb5715c5c0f96a0b83c6eb05ba88",
+                "41b64d1a0cce066f9f66397e25a1a047b01126fe404bb0f51304c027831c8d0b",
+                "225b12f28684dd22eb74af619e4592c35549bc4ca145ded7fc29933d79ebd1ec",
+                "da70ca16af5b52cb716ff0fee8f7805fadc43df42dbd9ecfdebb287cdc4ed4b2",
+                "31acd8297a9644f29f9ce870d04f73d0b4ffc37f5c8cc3b60a6633b4463068cb",
+                "7fdb52c6fc18215359c9805ee42238b657ea8ef9b0365987c7999406bd6cc351",
+                "b6c4975d50072256cbea7eb859ddc074ab2b9cddc17ea93b64387d7d94e63925",
+                "82ec4265d2cc5fd8555d6ed06d355300ee5d5c5129ee9c3ae71a8e488a1f89d1",
+                "7ef1085f020e2c7cf2b5d4fcdc7feb7291e98d2268241b2361507e5b7763c33b",
+                "75565ae0a7549df2dec732aea65ba945bd554f47bdd5b33980f24f7c6bbefc3d",
+                "16632f0a741610e1ab5f82287112b7c96324839aefc7ad2e5e682f62f8facef1",
+                "c545b76ce75d42e253d4012701273a060277a25d4ab6197efbadfafb0e11ed2d"
+              ],
+              "scores": [
+                0.37816467690223365,
+                0.25920011301840085,
+                0.1747545390194386,
+                0.07243121037644827,
+                0.04259941775206354,
+                0.0314727671459241,
+                0.011796872396577368,
+                -0.011276073488414843,
+                -0.01715077744611713,
+                -0.01715077744611713,
+                -0.024978971614045137,
+                -0.054363397922393523
+              ]
+            },
+            {
+              "category": "large_function",
+              "query": "Where is the subscription renewal deadline set?",
+              "relevant": [
+                "c545b76ce75d42e253d4012701273a060277a25d4ab6197efbadfafb0e11ed2d"
+              ],
+              "ranked": [
+                "c545b76ce75d42e253d4012701273a060277a25d4ab6197efbadfafb0e11ed2d",
+                "b6c4975d50072256cbea7eb859ddc074ab2b9cddc17ea93b64387d7d94e63925",
+                "16632f0a741610e1ab5f82287112b7c96324839aefc7ad2e5e682f62f8facef1",
+                "82ec4265d2cc5fd8555d6ed06d355300ee5d5c5129ee9c3ae71a8e488a1f89d1",
+                "7ef1085f020e2c7cf2b5d4fcdc7feb7291e98d2268241b2361507e5b7763c33b",
+                "75565ae0a7549df2dec732aea65ba945bd554f47bdd5b33980f24f7c6bbefc3d",
+                "7fdb52c6fc18215359c9805ee42238b657ea8ef9b0365987c7999406bd6cc351",
+                "225b12f28684dd22eb74af619e4592c35549bc4ca145ded7fc29933d79ebd1ec",
+                "17be0ada0556571177919e68d6cc1a6d5b3dfb5715c5c0f96a0b83c6eb05ba88",
+                "da70ca16af5b52cb716ff0fee8f7805fadc43df42dbd9ecfdebb287cdc4ed4b2",
+                "31acd8297a9644f29f9ce870d04f73d0b4ffc37f5c8cc3b60a6633b4463068cb",
+                "41b64d1a0cce066f9f66397e25a1a047b01126fe404bb0f51304c027831c8d0b"
+              ],
+              "scores": [
+                0.41275987240172557,
+                0.20731311119092044,
+                0.17347220641819835,
+                0.16756026192309448,
+                0.039072532845401825,
+                0.039072532845401825,
+                0.022496310296770138,
+                -0.007524919466633822,
+                -0.061886534381521474,
+                -0.06396352330861815,
+                -0.07164639665705408,
+                -0.09058395392927465
+              ]
+            },
+            {
+              "category": "duplicate_code",
+              "query": "Where is the sales discount applied?",
+              "relevant": [
+                "7ef1085f020e2c7cf2b5d4fcdc7feb7291e98d2268241b2361507e5b7763c33b"
+              ],
+              "ranked": [
+                "7ef1085f020e2c7cf2b5d4fcdc7feb7291e98d2268241b2361507e5b7763c33b",
+                "75565ae0a7549df2dec732aea65ba945bd554f47bdd5b33980f24f7c6bbefc3d",
+                "c545b76ce75d42e253d4012701273a060277a25d4ab6197efbadfafb0e11ed2d",
+                "b6c4975d50072256cbea7eb859ddc074ab2b9cddc17ea93b64387d7d94e63925",
+                "82ec4265d2cc5fd8555d6ed06d355300ee5d5c5129ee9c3ae71a8e488a1f89d1",
+                "16632f0a741610e1ab5f82287112b7c96324839aefc7ad2e5e682f62f8facef1",
+                "7fdb52c6fc18215359c9805ee42238b657ea8ef9b0365987c7999406bd6cc351",
+                "225b12f28684dd22eb74af619e4592c35549bc4ca145ded7fc29933d79ebd1ec",
+                "17be0ada0556571177919e68d6cc1a6d5b3dfb5715c5c0f96a0b83c6eb05ba88",
+                "da70ca16af5b52cb716ff0fee8f7805fadc43df42dbd9ecfdebb287cdc4ed4b2",
+                "41b64d1a0cce066f9f66397e25a1a047b01126fe404bb0f51304c027831c8d0b",
+                "31acd8297a9644f29f9ce870d04f73d0b4ffc37f5c8cc3b60a6633b4463068cb"
+              ],
+              "scores": [
+                0.306711337760468,
+                0.306711337760468,
+                0.18520694758236564,
+                0.1754135832986312,
+                0.1578183274043419,
+                0.15710797262585496,
+                0.08165058902722103,
+                -0.02696918386859963,
+                -0.028464676702239147,
+                -0.05190302420134679,
+                -0.05392494533945424,
+                -0.08010624507788389
+              ]
+            },
+            {
+              "category": "unrelated",
+              "query": "How does the application render a 3D terrain mesh?",
+              "relevant": [],
+              "ranked": [
+                "7ef1085f020e2c7cf2b5d4fcdc7feb7291e98d2268241b2361507e5b7763c33b",
+                "75565ae0a7549df2dec732aea65ba945bd554f47bdd5b33980f24f7c6bbefc3d",
+                "da70ca16af5b52cb716ff0fee8f7805fadc43df42dbd9ecfdebb287cdc4ed4b2",
+                "41b64d1a0cce066f9f66397e25a1a047b01126fe404bb0f51304c027831c8d0b",
+                "31acd8297a9644f29f9ce870d04f73d0b4ffc37f5c8cc3b60a6633b4463068cb",
+                "17be0ada0556571177919e68d6cc1a6d5b3dfb5715c5c0f96a0b83c6eb05ba88",
+                "7fdb52c6fc18215359c9805ee42238b657ea8ef9b0365987c7999406bd6cc351",
+                "225b12f28684dd22eb74af619e4592c35549bc4ca145ded7fc29933d79ebd1ec",
+                "b6c4975d50072256cbea7eb859ddc074ab2b9cddc17ea93b64387d7d94e63925",
+                "c545b76ce75d42e253d4012701273a060277a25d4ab6197efbadfafb0e11ed2d",
+                "82ec4265d2cc5fd8555d6ed06d355300ee5d5c5129ee9c3ae71a8e488a1f89d1",
+                "16632f0a741610e1ab5f82287112b7c96324839aefc7ad2e5e682f62f8facef1"
+              ],
+              "scores": [
+                0.1390416659409428,
+                0.1390416659409428,
+                0.13159660799078896,
+                0.12836527525543465,
+                0.08221131607983935,
+                0.06699416317760437,
+                0.06102291520276383,
+                0.0015831724706158357,
+                -0.08846852326484242,
+                -0.09622361736947081,
+                -0.12627034332057632,
+                -0.12715243273549043
+              ]
+            },
+            {
+              "category": "multiple_chunks",
+              "query": "Which functions read and write JSON files?",
+              "relevant": [
+                "17be0ada0556571177919e68d6cc1a6d5b3dfb5715c5c0f96a0b83c6eb05ba88",
+                "41b64d1a0cce066f9f66397e25a1a047b01126fe404bb0f51304c027831c8d0b"
+              ],
+              "ranked": [
+                "41b64d1a0cce066f9f66397e25a1a047b01126fe404bb0f51304c027831c8d0b",
+                "17be0ada0556571177919e68d6cc1a6d5b3dfb5715c5c0f96a0b83c6eb05ba88",
+                "82ec4265d2cc5fd8555d6ed06d355300ee5d5c5129ee9c3ae71a8e488a1f89d1",
+                "16632f0a741610e1ab5f82287112b7c96324839aefc7ad2e5e682f62f8facef1",
+                "225b12f28684dd22eb74af619e4592c35549bc4ca145ded7fc29933d79ebd1ec",
+                "b6c4975d50072256cbea7eb859ddc074ab2b9cddc17ea93b64387d7d94e63925",
+                "c545b76ce75d42e253d4012701273a060277a25d4ab6197efbadfafb0e11ed2d",
+                "31acd8297a9644f29f9ce870d04f73d0b4ffc37f5c8cc3b60a6633b4463068cb",
+                "da70ca16af5b52cb716ff0fee8f7805fadc43df42dbd9ecfdebb287cdc4ed4b2",
+                "7fdb52c6fc18215359c9805ee42238b657ea8ef9b0365987c7999406bd6cc351",
+                "7ef1085f020e2c7cf2b5d4fcdc7feb7291e98d2268241b2361507e5b7763c33b",
+                "75565ae0a7549df2dec732aea65ba945bd554f47bdd5b33980f24f7c6bbefc3d"
+              ],
+              "scores": [
+                0.3560472644117688,
+                0.3317216472399216,
+                0.13545160171953147,
+                0.12536894027757423,
+                0.11258773291011451,
+                0.10033308589776946,
+                0.06478973768431802,
+                0.04714446334812042,
+                0.04223582814717428,
+                0.027481967584737543,
+                -0.07959346270683812,
+                -0.07959346270683812
+              ]
+            },
+            {
+              "category": "opaque_name",
+              "query": "Which JavaScript snippet removes duplicate items from an array?",
+              "relevant": [
+                "225b12f28684dd22eb74af619e4592c35549bc4ca145ded7fc29933d79ebd1ec"
+              ],
+              "ranked": [
+                "31acd8297a9644f29f9ce870d04f73d0b4ffc37f5c8cc3b60a6633b4463068cb",
+                "225b12f28684dd22eb74af619e4592c35549bc4ca145ded7fc29933d79ebd1ec",
+                "da70ca16af5b52cb716ff0fee8f7805fadc43df42dbd9ecfdebb287cdc4ed4b2",
+                "82ec4265d2cc5fd8555d6ed06d355300ee5d5c5129ee9c3ae71a8e488a1f89d1",
+                "16632f0a741610e1ab5f82287112b7c96324839aefc7ad2e5e682f62f8facef1",
+                "7fdb52c6fc18215359c9805ee42238b657ea8ef9b0365987c7999406bd6cc351",
+                "c545b76ce75d42e253d4012701273a060277a25d4ab6197efbadfafb0e11ed2d",
+                "b6c4975d50072256cbea7eb859ddc074ab2b9cddc17ea93b64387d7d94e63925",
+                "7ef1085f020e2c7cf2b5d4fcdc7feb7291e98d2268241b2361507e5b7763c33b",
+                "75565ae0a7549df2dec732aea65ba945bd554f47bdd5b33980f24f7c6bbefc3d",
+                "17be0ada0556571177919e68d6cc1a6d5b3dfb5715c5c0f96a0b83c6eb05ba88",
+                "41b64d1a0cce066f9f66397e25a1a047b01126fe404bb0f51304c027831c8d0b"
+              ],
+              "scores": [
+                0.4835812005738727,
+                0.4043531726681623,
+                0.21741134398789377,
+                0.15179881257422875,
+                0.1438420112427953,
+                0.1420414741019695,
+                0.12177674717089175,
+                0.10420813668388478,
+                0.09667582483765984,
+                0.09667582483765984,
+                0.03980587616494522,
+                0.02171681836320174
+              ]
+            },
+            {
+              "category": "similar_purpose",
+              "query": "Which JavaScript routine puts array items in lexical order?",
+              "relevant": [
+                "da70ca16af5b52cb716ff0fee8f7805fadc43df42dbd9ecfdebb287cdc4ed4b2"
+              ],
+              "ranked": [
+                "da70ca16af5b52cb716ff0fee8f7805fadc43df42dbd9ecfdebb287cdc4ed4b2",
+                "225b12f28684dd22eb74af619e4592c35549bc4ca145ded7fc29933d79ebd1ec",
+                "31acd8297a9644f29f9ce870d04f73d0b4ffc37f5c8cc3b60a6633b4463068cb",
+                "7fdb52c6fc18215359c9805ee42238b657ea8ef9b0365987c7999406bd6cc351",
+                "82ec4265d2cc5fd8555d6ed06d355300ee5d5c5129ee9c3ae71a8e488a1f89d1",
+                "c545b76ce75d42e253d4012701273a060277a25d4ab6197efbadfafb0e11ed2d",
+                "16632f0a741610e1ab5f82287112b7c96324839aefc7ad2e5e682f62f8facef1",
+                "41b64d1a0cce066f9f66397e25a1a047b01126fe404bb0f51304c027831c8d0b",
+                "b6c4975d50072256cbea7eb859ddc074ab2b9cddc17ea93b64387d7d94e63925",
+                "7ef1085f020e2c7cf2b5d4fcdc7feb7291e98d2268241b2361507e5b7763c33b",
+                "75565ae0a7549df2dec732aea65ba945bd554f47bdd5b33980f24f7c6bbefc3d",
+                "17be0ada0556571177919e68d6cc1a6d5b3dfb5715c5c0f96a0b83c6eb05ba88"
+              ],
+              "scores": [
+                0.38549861131824115,
+                0.26189455489388425,
+                0.250153779320247,
+                0.12645270755696258,
+                0.1158963132684663,
+                0.10769516174248249,
+                0.10453741121239299,
+                0.09626451453592433,
+                0.08915450358501006,
+                0.07895453557529389,
+                0.07895453557529389,
+                0.06828745400811088
+              ]
+            },
+            {
+              "category": "cross_language",
+              "query": "Show both implementations that discard repeated values.",
+              "relevant": [
+                "225b12f28684dd22eb74af619e4592c35549bc4ca145ded7fc29933d79ebd1ec",
+                "31acd8297a9644f29f9ce870d04f73d0b4ffc37f5c8cc3b60a6633b4463068cb"
+              ],
+              "ranked": [
+                "31acd8297a9644f29f9ce870d04f73d0b4ffc37f5c8cc3b60a6633b4463068cb",
+                "225b12f28684dd22eb74af619e4592c35549bc4ca145ded7fc29933d79ebd1ec",
+                "82ec4265d2cc5fd8555d6ed06d355300ee5d5c5129ee9c3ae71a8e488a1f89d1",
+                "16632f0a741610e1ab5f82287112b7c96324839aefc7ad2e5e682f62f8facef1",
+                "da70ca16af5b52cb716ff0fee8f7805fadc43df42dbd9ecfdebb287cdc4ed4b2",
+                "7ef1085f020e2c7cf2b5d4fcdc7feb7291e98d2268241b2361507e5b7763c33b",
+                "75565ae0a7549df2dec732aea65ba945bd554f47bdd5b33980f24f7c6bbefc3d",
+                "c545b76ce75d42e253d4012701273a060277a25d4ab6197efbadfafb0e11ed2d",
+                "7fdb52c6fc18215359c9805ee42238b657ea8ef9b0365987c7999406bd6cc351",
+                "b6c4975d50072256cbea7eb859ddc074ab2b9cddc17ea93b64387d7d94e63925",
+                "41b64d1a0cce066f9f66397e25a1a047b01126fe404bb0f51304c027831c8d0b",
+                "17be0ada0556571177919e68d6cc1a6d5b3dfb5715c5c0f96a0b83c6eb05ba88"
+              ],
+              "scores": [
+                0.3835390492281179,
+                0.3423475042425438,
+                0.16930234975313282,
+                0.16084278432319452,
+                0.14488310370954485,
+                0.13219538581510973,
+                0.13219538581510973,
+                0.12758176811960414,
+                0.11920362718329476,
+                0.07993448267850617,
+                0.0179267249548731,
+                -0.03568582168505853
+              ]
+            },
+            {
+              "category": "unrelated",
+              "query": "Where does this program decode an MP3 audio stream?",
+              "relevant": [],
+              "ranked": [
+                "b6c4975d50072256cbea7eb859ddc074ab2b9cddc17ea93b64387d7d94e63925",
+                "17be0ada0556571177919e68d6cc1a6d5b3dfb5715c5c0f96a0b83c6eb05ba88",
+                "7ef1085f020e2c7cf2b5d4fcdc7feb7291e98d2268241b2361507e5b7763c33b",
+                "75565ae0a7549df2dec732aea65ba945bd554f47bdd5b33980f24f7c6bbefc3d",
+                "31acd8297a9644f29f9ce870d04f73d0b4ffc37f5c8cc3b60a6633b4463068cb",
+                "41b64d1a0cce066f9f66397e25a1a047b01126fe404bb0f51304c027831c8d0b",
+                "16632f0a741610e1ab5f82287112b7c96324839aefc7ad2e5e682f62f8facef1",
+                "82ec4265d2cc5fd8555d6ed06d355300ee5d5c5129ee9c3ae71a8e488a1f89d1",
+                "225b12f28684dd22eb74af619e4592c35549bc4ca145ded7fc29933d79ebd1ec",
+                "da70ca16af5b52cb716ff0fee8f7805fadc43df42dbd9ecfdebb287cdc4ed4b2",
+                "7fdb52c6fc18215359c9805ee42238b657ea8ef9b0365987c7999406bd6cc351",
+                "c545b76ce75d42e253d4012701273a060277a25d4ab6197efbadfafb0e11ed2d"
+              ],
+              "scores": [
+                0.15191925067705522,
+                0.1229012534800505,
+                0.0768449187824473,
+                0.0768449187824473,
+                0.07284527995916543,
+                0.07223427867497229,
+                0.04162836971871911,
+                0.026441115468970676,
+                0.015552077323788849,
+                -0.009947726032415654,
+                -0.019917015255510356,
+                -0.03518240480094815
+              ]
+            }
+          ],
+          "query_median_ms": 683.9313999989827,
+          "query_p95_ms": 707.8039599975455,
+          "retrieval_median_ms": 0.38950000089243986,
+          "raw_float32_bytes": 43008,
+          "model_info": {
+            "name": "jinaai/jina-code-embeddings-0.5b",
+            "revision": "4db235132dafbe56a8b9c5f59b59795ecf58a4a7",
+            "dimensions": 896,
+            "configuration_hash": "fdfd4e9f7d8bca2f24e1d39791f268bf1f0cd12616847f3303b39d600418634c",
+            "max_tokens": 8192,
+            "similarity_metric": "cosine",
+            "normalized": true,
+            "preprocessing": "source_only"
+          },
+          "inputs": {
+            "7fdb52c6fc18215359c9805ee42238b657ea8ef9b0365987c7999406bd6cc351": "9ec1210db402c812b59e1e0a391068b117e1ed7ab7b0b40da55f1c198d895f34",
+            "17be0ada0556571177919e68d6cc1a6d5b3dfb5715c5c0f96a0b83c6eb05ba88": "cd0e192131c4ddb2c2accd3c3d0ae8301a13475fce0126702c33de33dfb81664",
+            "41b64d1a0cce066f9f66397e25a1a047b01126fe404bb0f51304c027831c8d0b": "c48fb1d3dd1f8f0657f128be138a819522263fee89c07a980327b92f90c1d693",
+            "7ef1085f020e2c7cf2b5d4fcdc7feb7291e98d2268241b2361507e5b7763c33b": "40764f30eff86ca0da4099f1fd817697cc85e725461e3be795d4568c130412eb",
+            "75565ae0a7549df2dec732aea65ba945bd554f47bdd5b33980f24f7c6bbefc3d": "40764f30eff86ca0da4099f1fd817697cc85e725461e3be795d4568c130412eb",
+            "b6c4975d50072256cbea7eb859ddc074ab2b9cddc17ea93b64387d7d94e63925": "719f61db58b26d1d64154cf93b3a8be26c42d7b118e49486484af8650ca61447",
+            "16632f0a741610e1ab5f82287112b7c96324839aefc7ad2e5e682f62f8facef1": "cf1abf13269e9af5b3e5bada8159a60aa305e1d8201fc5b0632301f5e7d4a23d",
+            "82ec4265d2cc5fd8555d6ed06d355300ee5d5c5129ee9c3ae71a8e488a1f89d1": "658c266c256505a7e6c80839997820ae8555aa12d9c4c46e589bd367eaa88dcd",
+            "c545b76ce75d42e253d4012701273a060277a25d4ab6197efbadfafb0e11ed2d": "489ef0c96c5a9ca07c9a09bca32fcf7b93275b39fa5041ec63ca863d01b193f1",
+            "225b12f28684dd22eb74af619e4592c35549bc4ca145ded7fc29933d79ebd1ec": "cbbbc5a6d70784227032f8b09db8d301bd5d5e41a4b24b6620b576b1ad5342b3",
+            "da70ca16af5b52cb716ff0fee8f7805fadc43df42dbd9ecfdebb287cdc4ed4b2": "9dedb8283da9f6b0ece7b3721dbf9b68870e6e4d94ff8f3a6eb87c145112d969",
+            "31acd8297a9644f29f9ce870d04f73d0b4ffc37f5c8cc3b60a6633b4463068cb": "5463b6dcd9efddddbd66fbd50eebe3f95d3c6a1d016b2b6a90b494156f2f074f"
+          },
+          "throughput": [
+            {
+              "batch_size": 1,
+              "documents": 16,
+              "documents_per_second": 0.8685126272889527,
+              "process_rss_mib": 2404.26,
+              "cuda_peak_allocated_mib": null
+            },
+            {
+              "batch_size": 8,
+              "documents": 16,
+              "documents_per_second": 0.5781135816356554,
+              "process_rss_mib": 2454.27,
+              "cuda_peak_allocated_mib": null
+            },
+            {
+              "batch_size": 16,
+              "documents": 16,
+              "documents_per_second": 0.5300846213837924,
+              "process_rss_mib": 2507.12,
+              "cuda_peak_allocated_mib": null
+            },
+            {
+              "batch_size": 32,
+              "documents": 32,
+              "documents_per_second": 0.5380701984541015,
+              "process_rss_mib": 2624.3,
+              "cuda_peak_allocated_mib": null
+            },
+            {
+              "batch_size": 64,
+              "documents": 64,
+              "documents_per_second": 1.1673055913821266,
+              "process_rss_mib": 2760.5,
+              "cuda_peak_allocated_mib": null
+            }
+          ]
+        },
+        "contextual": {
+          "quality": {
+            "1": {
+              "precision_at_k": 1.0,
+              "recall_at_k": 0.875,
+              "reciprocal_rank": 1.0,
+              "hit_rate_at_k": 1.0,
+              "ndcg_at_k": 1.0
+            },
+            "3": {
+              "precision_at_k": 0.41666666666666663,
+              "recall_at_k": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit_rate_at_k": 1.0,
+              "ndcg_at_k": 1.0
+            },
+            "5": {
+              "precision_at_k": 0.25,
+              "recall_at_k": 1.0,
+              "reciprocal_rank": 1.0,
+              "hit_rate_at_k": 1.0,
+              "ndcg_at_k": 1.0
+            }
+          },
+          "thresholds": [
+            {
+              "threshold": null,
+              "unrelated_abstention": 0,
+              "positive_relevant_hit_at_k": 1
+            },
+            {
+              "threshold": 0.2,
+              "unrelated_abstention": 1,
+              "positive_relevant_hit_at_k": 1
+            },
+            {
+              "threshold": 0.35,
+              "unrelated_abstention": 1,
+              "positive_relevant_hit_at_k": 1
+            },
+            {
+              "threshold": 0.5,
+              "unrelated_abstention": 1,
+              "positive_relevant_hit_at_k": 0.625
+            }
+          ],
+          "cases": [
+            {
+              "category": "exact_name",
+              "query": "Where is factorial defined?",
+              "relevant": [
+                "7fdb52c6fc18215359c9805ee42238b657ea8ef9b0365987c7999406bd6cc351"
+              ],
+              "ranked": [
+                "7fdb52c6fc18215359c9805ee42238b657ea8ef9b0365987c7999406bd6cc351",
+                "da70ca16af5b52cb716ff0fee8f7805fadc43df42dbd9ecfdebb287cdc4ed4b2",
+                "31acd8297a9644f29f9ce870d04f73d0b4ffc37f5c8cc3b60a6633b4463068cb",
+                "225b12f28684dd22eb74af619e4592c35549bc4ca145ded7fc29933d79ebd1ec",
+                "75565ae0a7549df2dec732aea65ba945bd554f47bdd5b33980f24f7c6bbefc3d",
+                "7ef1085f020e2c7cf2b5d4fcdc7feb7291e98d2268241b2361507e5b7763c33b",
+                "17be0ada0556571177919e68d6cc1a6d5b3dfb5715c5c0f96a0b83c6eb05ba88",
+                "82ec4265d2cc5fd8555d6ed06d355300ee5d5c5129ee9c3ae71a8e488a1f89d1",
+                "16632f0a741610e1ab5f82287112b7c96324839aefc7ad2e5e682f62f8facef1",
+                "c545b76ce75d42e253d4012701273a060277a25d4ab6197efbadfafb0e11ed2d",
+                "b6c4975d50072256cbea7eb859ddc074ab2b9cddc17ea93b64387d7d94e63925",
+                "41b64d1a0cce066f9f66397e25a1a047b01126fe404bb0f51304c027831c8d0b"
+              ],
+              "scores": [
+                0.7529327775831982,
+                0.268547173804272,
+                0.24449259520316874,
+                0.18927575481196499,
+                0.1499786657799332,
+                0.10638026254339271,
+                0.08557111733201879,
+                0.07989753748278874,
+                0.0790966416543638,
+                0.07706625357348428,
+                0.07673982739613638,
+                0.06842807631314257
+              ]
+            },
+            {
+              "category": "synonym",
+              "query": "Which function deserializes a JSON file from disk?",
+              "relevant": [
+                "17be0ada0556571177919e68d6cc1a6d5b3dfb5715c5c0f96a0b83c6eb05ba88"
+              ],
+              "ranked": [
+                "17be0ada0556571177919e68d6cc1a6d5b3dfb5715c5c0f96a0b83c6eb05ba88",
+                "41b64d1a0cce066f9f66397e25a1a047b01126fe404bb0f51304c027831c8d0b",
+                "225b12f28684dd22eb74af619e4592c35549bc4ca145ded7fc29933d79ebd1ec",
+                "da70ca16af5b52cb716ff0fee8f7805fadc43df42dbd9ecfdebb287cdc4ed4b2",
+                "7fdb52c6fc18215359c9805ee42238b657ea8ef9b0365987c7999406bd6cc351",
+                "31acd8297a9644f29f9ce870d04f73d0b4ffc37f5c8cc3b60a6633b4463068cb",
+                "82ec4265d2cc5fd8555d6ed06d355300ee5d5c5129ee9c3ae71a8e488a1f89d1",
+                "16632f0a741610e1ab5f82287112b7c96324839aefc7ad2e5e682f62f8facef1",
+                "7ef1085f020e2c7cf2b5d4fcdc7feb7291e98d2268241b2361507e5b7763c33b",
+                "b6c4975d50072256cbea7eb859ddc074ab2b9cddc17ea93b64387d7d94e63925",
+                "c545b76ce75d42e253d4012701273a060277a25d4ab6197efbadfafb0e11ed2d",
+                "75565ae0a7549df2dec732aea65ba945bd554f47bdd5b33980f24f7c6bbefc3d"
+              ],
+              "scores": [
+                0.5168512715413793,
+                0.33337644264584143,
+                0.2015146313052849,
+                0.14055151992442824,
+                0.092090638178594,
+                0.05668065007179289,
+                0.040781187327674204,
+                0.039052348448721845,
+                0.03648974667327604,
+                0.015197626118209424,
+                -0.004903406021522622,
+                -0.005593812328071695
+              ]
+            },
+            {
+              "category": "large_function",
+              "query": "Where is the subscription renewal deadline set?",
+              "relevant": [
+                "c545b76ce75d42e253d4012701273a060277a25d4ab6197efbadfafb0e11ed2d"
+              ],
+              "ranked": [
+                "c545b76ce75d42e253d4012701273a060277a25d4ab6197efbadfafb0e11ed2d",
+                "16632f0a741610e1ab5f82287112b7c96324839aefc7ad2e5e682f62f8facef1",
+                "82ec4265d2cc5fd8555d6ed06d355300ee5d5c5129ee9c3ae71a8e488a1f89d1",
+                "b6c4975d50072256cbea7eb859ddc074ab2b9cddc17ea93b64387d7d94e63925",
+                "7ef1085f020e2c7cf2b5d4fcdc7feb7291e98d2268241b2361507e5b7763c33b",
+                "225b12f28684dd22eb74af619e4592c35549bc4ca145ded7fc29933d79ebd1ec",
+                "75565ae0a7549df2dec732aea65ba945bd554f47bdd5b33980f24f7c6bbefc3d",
+                "7fdb52c6fc18215359c9805ee42238b657ea8ef9b0365987c7999406bd6cc351",
+                "31acd8297a9644f29f9ce870d04f73d0b4ffc37f5c8cc3b60a6633b4463068cb",
+                "da70ca16af5b52cb716ff0fee8f7805fadc43df42dbd9ecfdebb287cdc4ed4b2",
+                "17be0ada0556571177919e68d6cc1a6d5b3dfb5715c5c0f96a0b83c6eb05ba88",
+                "41b64d1a0cce066f9f66397e25a1a047b01126fe404bb0f51304c027831c8d0b"
+              ],
+              "scores": [
+                0.49804518225164124,
+                0.2908398800632755,
+                0.2892466826950044,
+                0.28194929784862244,
+                0.14271572865546878,
+                0.039285656966200476,
+                0.004402019856415745,
+                -0.010976529297353134,
+                -0.07263978825106038,
+                -0.0797304081764784,
+                -0.11891046163585961,
+                -0.12010303041474069
+              ]
+            },
+            {
+              "category": "duplicate_code",
+              "query": "Where is the sales discount applied?",
+              "relevant": [
+                "7ef1085f020e2c7cf2b5d4fcdc7feb7291e98d2268241b2361507e5b7763c33b"
+              ],
+              "ranked": [
+                "7ef1085f020e2c7cf2b5d4fcdc7feb7291e98d2268241b2361507e5b7763c33b",
+                "c545b76ce75d42e253d4012701273a060277a25d4ab6197efbadfafb0e11ed2d",
+                "75565ae0a7549df2dec732aea65ba945bd554f47bdd5b33980f24f7c6bbefc3d",
+                "16632f0a741610e1ab5f82287112b7c96324839aefc7ad2e5e682f62f8facef1",
+                "82ec4265d2cc5fd8555d6ed06d355300ee5d5c5129ee9c3ae71a8e488a1f89d1",
+                "b6c4975d50072256cbea7eb859ddc074ab2b9cddc17ea93b64387d7d94e63925",
+                "7fdb52c6fc18215359c9805ee42238b657ea8ef9b0365987c7999406bd6cc351",
+                "225b12f28684dd22eb74af619e4592c35549bc4ca145ded7fc29933d79ebd1ec",
+                "41b64d1a0cce066f9f66397e25a1a047b01126fe404bb0f51304c027831c8d0b",
+                "da70ca16af5b52cb716ff0fee8f7805fadc43df42dbd9ecfdebb287cdc4ed4b2",
+                "17be0ada0556571177919e68d6cc1a6d5b3dfb5715c5c0f96a0b83c6eb05ba88",
+                "31acd8297a9644f29f9ce870d04f73d0b4ffc37f5c8cc3b60a6633b4463068cb"
+              ],
+              "scores": [
+                0.6719123682761909,
+                0.24624539255274436,
+                0.23695105100912028,
+                0.22141704562355136,
+                0.22076960896113682,
+                0.20856489351427468,
+                0.05637475780566819,
+                -0.029775715122692576,
+                -0.06932451632165995,
+                -0.07102283982584731,
+                -0.08022619387487626,
+                -0.09926747208784995
+              ]
+            },
+            {
+              "category": "unrelated",
+              "query": "How does the application render a 3D terrain mesh?",
+              "relevant": [],
+              "ranked": [
+                "75565ae0a7549df2dec732aea65ba945bd554f47bdd5b33980f24f7c6bbefc3d",
+                "da70ca16af5b52cb716ff0fee8f7805fadc43df42dbd9ecfdebb287cdc4ed4b2",
+                "41b64d1a0cce066f9f66397e25a1a047b01126fe404bb0f51304c027831c8d0b",
+                "7fdb52c6fc18215359c9805ee42238b657ea8ef9b0365987c7999406bd6cc351",
+                "17be0ada0556571177919e68d6cc1a6d5b3dfb5715c5c0f96a0b83c6eb05ba88",
+                "31acd8297a9644f29f9ce870d04f73d0b4ffc37f5c8cc3b60a6633b4463068cb",
+                "7ef1085f020e2c7cf2b5d4fcdc7feb7291e98d2268241b2361507e5b7763c33b",
+                "225b12f28684dd22eb74af619e4592c35549bc4ca145ded7fc29933d79ebd1ec",
+                "b6c4975d50072256cbea7eb859ddc074ab2b9cddc17ea93b64387d7d94e63925",
+                "c545b76ce75d42e253d4012701273a060277a25d4ab6197efbadfafb0e11ed2d",
+                "82ec4265d2cc5fd8555d6ed06d355300ee5d5c5129ee9c3ae71a8e488a1f89d1",
+                "16632f0a741610e1ab5f82287112b7c96324839aefc7ad2e5e682f62f8facef1"
+              ],
+              "scores": [
+                0.18693884110132183,
+                0.1413955928985861,
+                0.1212535582341181,
+                0.1196915734130392,
+                0.06962271514999276,
+                0.047395038925265136,
+                0.026860593396608835,
+                -0.08270723172929928,
+                -0.12889895876951663,
+                -0.15850673885086233,
+                -0.1743893856964267,
+                -0.1760625088294359
+              ]
+            },
+            {
+              "category": "multiple_chunks",
+              "query": "Which functions read and write JSON files?",
+              "relevant": [
+                "17be0ada0556571177919e68d6cc1a6d5b3dfb5715c5c0f96a0b83c6eb05ba88",
+                "41b64d1a0cce066f9f66397e25a1a047b01126fe404bb0f51304c027831c8d0b"
+              ],
+              "ranked": [
+                "17be0ada0556571177919e68d6cc1a6d5b3dfb5715c5c0f96a0b83c6eb05ba88",
+                "41b64d1a0cce066f9f66397e25a1a047b01126fe404bb0f51304c027831c8d0b",
+                "7fdb52c6fc18215359c9805ee42238b657ea8ef9b0365987c7999406bd6cc351",
+                "225b12f28684dd22eb74af619e4592c35549bc4ca145ded7fc29933d79ebd1ec",
+                "da70ca16af5b52cb716ff0fee8f7805fadc43df42dbd9ecfdebb287cdc4ed4b2",
+                "82ec4265d2cc5fd8555d6ed06d355300ee5d5c5129ee9c3ae71a8e488a1f89d1",
+                "31acd8297a9644f29f9ce870d04f73d0b4ffc37f5c8cc3b60a6633b4463068cb",
+                "16632f0a741610e1ab5f82287112b7c96324839aefc7ad2e5e682f62f8facef1",
+                "b6c4975d50072256cbea7eb859ddc074ab2b9cddc17ea93b64387d7d94e63925",
+                "c545b76ce75d42e253d4012701273a060277a25d4ab6197efbadfafb0e11ed2d",
+                "75565ae0a7549df2dec732aea65ba945bd554f47bdd5b33980f24f7c6bbefc3d",
+                "7ef1085f020e2c7cf2b5d4fcdc7feb7291e98d2268241b2361507e5b7763c33b"
+              ],
+              "scores": [
+                0.5116524751607681,
+                0.4737765627674176,
+                0.13785113218744277,
+                0.1279815773289472,
+                0.12334830322731426,
+                0.08855378610379443,
+                0.08847543591247568,
+                0.08545129471226125,
+                0.08371129305397769,
+                0.03214082689317642,
+                -0.013725107296181425,
+                -0.07387530968036778
+              ]
+            },
+            {
+              "category": "opaque_name",
+              "query": "Which JavaScript snippet removes duplicate items from an array?",
+              "relevant": [
+                "225b12f28684dd22eb74af619e4592c35549bc4ca145ded7fc29933d79ebd1ec"
+              ],
+              "ranked": [
+                "225b12f28684dd22eb74af619e4592c35549bc4ca145ded7fc29933d79ebd1ec",
+                "31acd8297a9644f29f9ce870d04f73d0b4ffc37f5c8cc3b60a6633b4463068cb",
+                "da70ca16af5b52cb716ff0fee8f7805fadc43df42dbd9ecfdebb287cdc4ed4b2",
+                "7fdb52c6fc18215359c9805ee42238b657ea8ef9b0365987c7999406bd6cc351",
+                "82ec4265d2cc5fd8555d6ed06d355300ee5d5c5129ee9c3ae71a8e488a1f89d1",
+                "16632f0a741610e1ab5f82287112b7c96324839aefc7ad2e5e682f62f8facef1",
+                "7ef1085f020e2c7cf2b5d4fcdc7feb7291e98d2268241b2361507e5b7763c33b",
+                "b6c4975d50072256cbea7eb859ddc074ab2b9cddc17ea93b64387d7d94e63925",
+                "c545b76ce75d42e253d4012701273a060277a25d4ab6197efbadfafb0e11ed2d",
+                "17be0ada0556571177919e68d6cc1a6d5b3dfb5715c5c0f96a0b83c6eb05ba88",
+                "41b64d1a0cce066f9f66397e25a1a047b01126fe404bb0f51304c027831c8d0b",
+                "75565ae0a7549df2dec732aea65ba945bd554f47bdd5b33980f24f7c6bbefc3d"
+              ],
+              "scores": [
+                0.5301049194137888,
+                0.4515677136458787,
+                0.27133507335726287,
+                0.1272101651849912,
+                0.10322336670997385,
+                0.10060552813363033,
+                0.0939828902312209,
+                0.09015873476751457,
+                0.08470698572250061,
+                0.06202684306322819,
+                0.04770583216842494,
+                0.00616665456837068
+              ]
+            },
+            {
+              "category": "similar_purpose",
+              "query": "Which JavaScript routine puts array items in lexical order?",
+              "relevant": [
+                "da70ca16af5b52cb716ff0fee8f7805fadc43df42dbd9ecfdebb287cdc4ed4b2"
+              ],
+              "ranked": [
+                "da70ca16af5b52cb716ff0fee8f7805fadc43df42dbd9ecfdebb287cdc4ed4b2",
+                "225b12f28684dd22eb74af619e4592c35549bc4ca145ded7fc29933d79ebd1ec",
+                "7fdb52c6fc18215359c9805ee42238b657ea8ef9b0365987c7999406bd6cc351",
+                "31acd8297a9644f29f9ce870d04f73d0b4ffc37f5c8cc3b60a6633b4463068cb",
+                "41b64d1a0cce066f9f66397e25a1a047b01126fe404bb0f51304c027831c8d0b",
+                "17be0ada0556571177919e68d6cc1a6d5b3dfb5715c5c0f96a0b83c6eb05ba88",
+                "82ec4265d2cc5fd8555d6ed06d355300ee5d5c5129ee9c3ae71a8e488a1f89d1",
+                "b6c4975d50072256cbea7eb859ddc074ab2b9cddc17ea93b64387d7d94e63925",
+                "16632f0a741610e1ab5f82287112b7c96324839aefc7ad2e5e682f62f8facef1",
+                "c545b76ce75d42e253d4012701273a060277a25d4ab6197efbadfafb0e11ed2d",
+                "75565ae0a7549df2dec732aea65ba945bd554f47bdd5b33980f24f7c6bbefc3d",
+                "7ef1085f020e2c7cf2b5d4fcdc7feb7291e98d2268241b2361507e5b7763c33b"
+              ],
+              "scores": [
+                0.46249857882404505,
+                0.29290070697711634,
+                0.23098434125407544,
+                0.21974543891744347,
+                0.15332236825604184,
+                0.1518164894736951,
+                0.11289470780147352,
+                0.1106864661521223,
+                0.11057056466492252,
+                0.10912307153337523,
+                0.042761175177425614,
+                0.010645858443342945
+              ]
+            },
+            {
+              "category": "cross_language",
+              "query": "Show both implementations that discard repeated values.",
+              "relevant": [
+                "225b12f28684dd22eb74af619e4592c35549bc4ca145ded7fc29933d79ebd1ec",
+                "31acd8297a9644f29f9ce870d04f73d0b4ffc37f5c8cc3b60a6633b4463068cb"
+              ],
+              "ranked": [
+                "225b12f28684dd22eb74af619e4592c35549bc4ca145ded7fc29933d79ebd1ec",
+                "31acd8297a9644f29f9ce870d04f73d0b4ffc37f5c8cc3b60a6633b4463068cb",
+                "da70ca16af5b52cb716ff0fee8f7805fadc43df42dbd9ecfdebb287cdc4ed4b2",
+                "7ef1085f020e2c7cf2b5d4fcdc7feb7291e98d2268241b2361507e5b7763c33b",
+                "7fdb52c6fc18215359c9805ee42238b657ea8ef9b0365987c7999406bd6cc351",
+                "82ec4265d2cc5fd8555d6ed06d355300ee5d5c5129ee9c3ae71a8e488a1f89d1",
+                "16632f0a741610e1ab5f82287112b7c96324839aefc7ad2e5e682f62f8facef1",
+                "b6c4975d50072256cbea7eb859ddc074ab2b9cddc17ea93b64387d7d94e63925",
+                "75565ae0a7549df2dec732aea65ba945bd554f47bdd5b33980f24f7c6bbefc3d",
+                "c545b76ce75d42e253d4012701273a060277a25d4ab6197efbadfafb0e11ed2d",
+                "41b64d1a0cce066f9f66397e25a1a047b01126fe404bb0f51304c027831c8d0b",
+                "17be0ada0556571177919e68d6cc1a6d5b3dfb5715c5c0f96a0b83c6eb05ba88"
+              ],
+              "scores": [
+                0.4388650009744878,
+                0.36374470326057956,
+                0.13221884781623616,
+                0.08139789697804133,
+                0.08036874383026735,
+                0.04501491480360819,
+                0.04307374869319475,
+                0.03718822063918278,
+                0.028746704926454092,
+                0.026640983336167986,
+                0.023032136249073784,
+                -0.029838760770602497
+              ]
+            },
+            {
+              "category": "unrelated",
+              "query": "Where does this program decode an MP3 audio stream?",
+              "relevant": [],
+              "ranked": [
+                "75565ae0a7549df2dec732aea65ba945bd554f47bdd5b33980f24f7c6bbefc3d",
+                "17be0ada0556571177919e68d6cc1a6d5b3dfb5715c5c0f96a0b83c6eb05ba88",
+                "b6c4975d50072256cbea7eb859ddc074ab2b9cddc17ea93b64387d7d94e63925",
+                "16632f0a741610e1ab5f82287112b7c96324839aefc7ad2e5e682f62f8facef1",
+                "82ec4265d2cc5fd8555d6ed06d355300ee5d5c5129ee9c3ae71a8e488a1f89d1",
+                "c545b76ce75d42e253d4012701273a060277a25d4ab6197efbadfafb0e11ed2d",
+                "7ef1085f020e2c7cf2b5d4fcdc7feb7291e98d2268241b2361507e5b7763c33b",
+                "31acd8297a9644f29f9ce870d04f73d0b4ffc37f5c8cc3b60a6633b4463068cb",
+                "41b64d1a0cce066f9f66397e25a1a047b01126fe404bb0f51304c027831c8d0b",
+                "225b12f28684dd22eb74af619e4592c35549bc4ca145ded7fc29933d79ebd1ec",
+                "da70ca16af5b52cb716ff0fee8f7805fadc43df42dbd9ecfdebb287cdc4ed4b2",
+                "7fdb52c6fc18215359c9805ee42238b657ea8ef9b0365987c7999406bd6cc351"
+              ],
+              "scores": [
+                0.17970709090054518,
+                0.17171968428032414,
+                0.17126968057185415,
+                0.16913293906423177,
+                0.16208408789260503,
+                0.10247547502490527,
+                0.07664893472913868,
+                0.0763613669033051,
+                0.07346432251415833,
+                0.05341148816061592,
+                0.04377759755366689,
+                0.023120811886073185
+              ]
+            }
+          ],
+          "query_median_ms": 428.70535000110976,
+          "query_p95_ms": 434.57082500026445,
+          "retrieval_median_ms": 0.2042500018433202,
+          "raw_float32_bytes": 43008,
+          "model_info": {
+            "name": "jinaai/jina-code-embeddings-0.5b",
+            "revision": "4db235132dafbe56a8b9c5f59b59795ecf58a4a7",
+            "dimensions": 896,
+            "configuration_hash": "b64d3e820a0dbfc9af4566d5361bd3f8a95bba29445dc83969b40d51704fcf72",
+            "max_tokens": 8192,
+            "similarity_metric": "cosine",
+            "normalized": true,
+            "preprocessing": "contextual"
+          },
+          "inputs": {
+            "7fdb52c6fc18215359c9805ee42238b657ea8ef9b0365987c7999406bd6cc351": "b37d823992524cddb49b578a66a72a43d4f560eef58fefb8c6fddb8db4221cd6",
+            "17be0ada0556571177919e68d6cc1a6d5b3dfb5715c5c0f96a0b83c6eb05ba88": "80d9d4702862f8097c706a23f3824729e1462774d4fa18f1b1231e3306e534b8",
+            "41b64d1a0cce066f9f66397e25a1a047b01126fe404bb0f51304c027831c8d0b": "cae70f33bc579779adc1cd4249f7731f09175ac594fd50bd78820b87e8a77112",
+            "7ef1085f020e2c7cf2b5d4fcdc7feb7291e98d2268241b2361507e5b7763c33b": "d624be0da82380a03121b78475a3021c1398288e8c85eb6868edb3a67296da0e",
+            "75565ae0a7549df2dec732aea65ba945bd554f47bdd5b33980f24f7c6bbefc3d": "4e737107f88b8a1cf735237a218678a1cf6ee7090da6eb4bda6b3a6cf79accb9",
+            "b6c4975d50072256cbea7eb859ddc074ab2b9cddc17ea93b64387d7d94e63925": "945fd42a82adbff068390975aa483f56ae6c42ee73f04d2ccf6b0d64e9b2fe58",
+            "16632f0a741610e1ab5f82287112b7c96324839aefc7ad2e5e682f62f8facef1": "4bd630ebfc6fdfa86aeb83c904377666d88d69d991fa66122e5bed57936e2418",
+            "82ec4265d2cc5fd8555d6ed06d355300ee5d5c5129ee9c3ae71a8e488a1f89d1": "325fad80c57541190610d69aa900f4717a5e224c69d87bd6f85c7edee06f7403",
+            "c545b76ce75d42e253d4012701273a060277a25d4ab6197efbadfafb0e11ed2d": "4da0695270aa9254896ed413778de5d96c15632bba271c87682fc518e75d1e6d",
+            "225b12f28684dd22eb74af619e4592c35549bc4ca145ded7fc29933d79ebd1ec": "6aaeaef1c9747680fc53f8b3aa9caa68620f18f775f57c2bdd72a6c79192680a",
+            "da70ca16af5b52cb716ff0fee8f7805fadc43df42dbd9ecfdebb287cdc4ed4b2": "8adc367c36182be87ab820a246865c5259c966bc5ed75aba12b97eda6847856e",
+            "31acd8297a9644f29f9ce870d04f73d0b4ffc37f5c8cc3b60a6633b4463068cb": "da4cfcc1d761afb0581fd076c941a28803e109624027005f5dacb4f062f6db4f"
+          },
+          "throughput": [
+            {
+              "batch_size": 1,
+              "documents": 16,
+              "documents_per_second": 1.3037111899030887,
+              "process_rss_mib": 2375.38,
+              "cuda_peak_allocated_mib": null
+            },
+            {
+              "batch_size": 8,
+              "documents": 16,
+              "documents_per_second": 1.0722138364304847,
+              "process_rss_mib": 1745.73,
+              "cuda_peak_allocated_mib": null
+            },
+            {
+              "batch_size": 16,
+              "documents": 16,
+              "documents_per_second": 0.9963836194258606,
+              "process_rss_mib": 1816.23,
+              "cuda_peak_allocated_mib": null
+            },
+            {
+              "batch_size": 32,
+              "documents": 32,
+              "documents_per_second": 0.9905626741448621,
+              "process_rss_mib": 1748.77,
+              "cuda_peak_allocated_mib": null
+            },
+            {
+              "batch_size": 64,
+              "documents": 64,
+              "documents_per_second": 0.9281278003672581,
+              "process_rss_mib": 1959.28,
+              "cuda_peak_allocated_mib": null
+            }
+          ]
+        }
+      },
+      "failures": [],
+      "load_ms": 3239.499600000272,
+      "after_load_memory": {
+        "process_rss_mib": 2404.16,
+        "cuda_peak_allocated_mib": null
+      }
+    }
+  ],
+  "recommendation": {
+    "candidate": "jina",
+    "preprocessing": "contextual",
+    "k": 5,
+    "alternatives_measured": 4
+  }
+}

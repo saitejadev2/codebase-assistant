@@ -82,8 +82,9 @@ class SQLiteVectorStore:
             total = connection.execute("SELECT COUNT(*) FROM chunks").fetchone()[0]
             vectors = np.empty((total, model.dimensions), dtype=VECTOR_DTYPE)
             chunks = []
-            for index, (metadata, blob) in enumerate(
-                connection.execute("SELECT metadata, vector FROM chunks ORDER BY id")
+            input_hashes = {}
+            for index, (metadata, blob, input_hash) in enumerate(
+                connection.execute("SELECT metadata, vector, input_hash FROM chunks ORDER BY id")
             ):
                 if not isinstance(blob, bytes) or len(blob) != model.dimensions * VECTOR_DTYPE.itemsize:
                     raise InvalidVectors("Stored embedding dimension is invalid.")
@@ -91,8 +92,9 @@ class SQLiteVectorStore:
                 if chunk.repository_id != repository_id:
                     raise InvalidVectors("The index contains chunks from another repository.")
                 chunks.append(chunk)
+                input_hashes[chunk.chunk_id] = input_hash
                 vectors[index] = np.frombuffer(blob, dtype=VECTOR_DTYPE)
-        return VectorSnapshot(repository_id, model, vectors, chunks, bool(manifest[1]))
+        return VectorSnapshot(repository_id, model, vectors, chunks, bool(manifest[1]), input_hashes)
 
 
 class SnapshotWriter:

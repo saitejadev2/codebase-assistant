@@ -122,3 +122,21 @@ $env:HF_HOME = Join-Path (Get-Location) '.venv\huggingface'
 ```
 
 Run `semantic` for manually labeled code with the real model or `scalability` for synthetic timings and memory. The semantic run reports Precision@K across all queries, including the unrelated question, and Recall@K and MRR across queries with relevant labels. MRR uses the full ranking after any selected threshold. The scalability run measures search over an already loaded matrix. Its memory figures cover the matrix and traced temporary allocations, excluding model weights and SQLite metadata.
+
+## Compare embedding models
+
+For Qdrant deployment, synchronization, filtering, HNSW settings and benchmarking, see [QDRANT.md](QDRANT.md).
+
+```powershell
+$env:HF_HOME = Join-Path (Get-Location) '.venv\huggingface'
+$env:OMP_NUM_THREADS = '2'
+.venv\Scripts\python.exe -m scripts.model_benchmark --models minilm jina --k 1 3 5 --batch-sizes 1 8 16 32 64
+```
+
+The CLI produces `benchmark_report.md` and `benchmark_report.json`. Use `--output` for a different output basename, `--device cuda:0` for CUDA, and `--repeats` and `--warmup` to control measurement counts. The first run can download weights. Set `HF_HUB_OFFLINE=1` for a cache-only run. A failed experiment is recorded and causes a nonzero exit code after the remaining experiments finish.
+
+Both candidates use one manually labeled corpus and identical source spans. The CLI compares source-only input with the app's contextual format. It retains model-specific retrieval prompts and uses normalized vectors and exact cosine scoring. MiniLM is an English semantic search baseline applied to code as plain text. Jina is trained for natural language to code retrieval. JavaScript and Go use the chunker's text fallback. Benchmark code and labels are in `scripts/model_benchmark.py` and `scripts/retrieval_evaluation.py`.
+
+Each experiment verifies the whole corpus against the candidate tokenizer and rejects the experiment if any input exceeds its limit. The report gives Precision@K, Recall@K, Hit Rate@K, binary nDCG@K, and full-ranking MRR on answerable queries. The separate threshold table reports unrelated-query abstention and answerable-query hit rate. The recommendation ranks completed configurations by nDCG, recall, MRR, and median query latency. This is a small fixture and its thresholds and ranking may change on real repositories.
+
+To choose a model manually, set `EMBEDDING_MODEL_NAME` and `EMBEDDING_MODEL_REVISION` to the desired checkpoint and configure both prompt names. For MiniLM, set `EMBEDDING_QUERY_PROMPT=` and `EMBEDDING_DOCUMENT_PROMPT=` in `.env` and `EMBEDDING_MAX_TOKENS=256`. `EMBEDDING_PREPROCESSING` accepts `contextual` or `source_only`. Embedding records carry this mode and include it in compatibility checks. Refresh the repository embeddings after switching configurations.

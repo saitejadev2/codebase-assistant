@@ -26,6 +26,7 @@ from app.embeddings import (
 )
 from app.indexing import IndexSnapshot, RefreshResult, get_index, refresh_index
 from app.repositories import CloneResult, clone_repository
+from app.qdrant_store import get_qdrant, synchronize
 from app.retrieval import IncompatibleIndex, InvalidVectors, Metric, SearchResult, search_repository
 from app.source import SourceFile, parse_extensions, read_source_file
 from app.traversal import FileList, list_repository_files, repository_root
@@ -50,6 +51,77 @@ class SearchRequest(EmbeddingQuery):
     k: int = Field(default=5, ge=1, le=100)
     metric: Metric | None = None
     threshold: FiniteFloat | None = None
+
+
+class QdrantSearchRequest(EmbeddingQuery):
+    k: int = Field(default=5, ge=1, le=100)
+    threshold: FiniteFloat | None = None
+    hnsw_ef: int | None = Field(default=None, ge=1, le=100000)
+    exact: bool = False
+    file_path: str | None = None
+    language: str | None = None
+    qualified_name: str | None = None
+
+
+@app.get("/health/qdrant")
+def qdrant_health():
+    try:
+        info = get_qdrant().health()
+        return {"status": "ok", "version": info.version}
+    except Exception as error:
+        raise HTTPException(status_code=503, detail="Qdrant is unavailable.") from error
+
+
+def qdrant_snapshot(repository_id):
+    repository_root(repository_storage_root(), repository_id)
+    snapshot = SQLiteVectorStore(index_storage_root()).load(repository_id)
+    if snapshot is None:
+        raise HTTPException(status_code=409, detail="Build the SQLite embedding snapshot first.")
+    return snapshot
+
+
+@app.post("/repositories/{repository_id}/qdrant/reconcile")
+def reconcile_qdrant(repository_id: str):
+    try:
+        return synchronize(get_qdrant(), qdrant_snapshot(repository_id), index_storage_root())
+    except HTTPException:
+        raise
+    except Exception as error:
+        raise HTTPException(status_code=503, detail="Qdrant update failed. Retry reconciliation.") from error
+
+
+@app.get("/repositories/{repository_id}/qdrant/status")
+def qdrant_status(repository_id: str):
+    try:
+        return get_qdrant().audit(qdrant_snapshot(repository_id))
+    except HTTPException:
+        raise
+    except Exception as error:
+        raise HTTPException(status_code=503, detail="Qdrant audit failed.") from error
+
+
+@app.post("/repositories/{repository_id}/qdrant/search")
+def qdrant_search(repository_id: str, request: QdrantSearchRequest):
+    if not request.query.strip():
+        raise HTTPException(status_code=422, detail="Query must contain text.")
+    try:
+        snapshot = qdrant_snapshot(repository_id)
+        pipeline = get_embedding_pipeline()
+        if pipeline.info != snapshot.model:
+            raise IncompatibleIndex("Refresh embeddings for the configured model.")
+        return get_qdrant().search(
+            snapshot, pipeline.embed_query(request.query), request.k, request.threshold,
+            request.exact, request.hnsw_ef, file_path=request.file_path,
+            language=request.language, qualified_name=request.qualified_name,
+        )
+    except HTTPException:
+        raise
+    except InvalidEmbeddingInput as error:
+        raise HTTPException(status_code=422, detail=str(error)) from None
+    except IncompatibleIndex as error:
+        raise HTTPException(status_code=409, detail=str(error)) from None
+    except Exception as error:
+        raise HTTPException(status_code=503, detail="Qdrant search failed.") from error
 
 
 def repository_storage_root() -> Path:

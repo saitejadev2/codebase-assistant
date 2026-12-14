@@ -6,7 +6,7 @@ import logging
 import math
 import os
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import lru_cache
 from threading import Lock
 from typing import Iterable, Literal
@@ -20,6 +20,7 @@ logger = logging.getLogger(__name__)
 DEFAULT_MODEL = "jinaai/jina-code-embeddings-0.5b"
 DEFAULT_REVISION = "4db235132dafbe56a8b9c5f59b59795ecf58a4a7"
 INPUT_FORMAT_VERSION = 1
+Preprocessing = Literal["contextual", "source_only"]
 
 
 class EmbeddingUnavailable(RuntimeError):
@@ -39,14 +40,15 @@ class EmbeddingSettings:
     max_tokens: int = 8192
     query_prompt: str = "nl2code_query"
     document_prompt: str = "nl2code_document"
+    preprocessing: Preprocessing = "contextual"
 
     def __post_init__(self) -> None:
         if not self.model_name.strip() or not re.fullmatch(r"[a-f0-9]{40}", self.revision):
             raise ValueError("Set an embedding model name and a full checkpoint commit SHA.")
         if self.batch_size < 1 or self.max_tokens < 1:
             raise ValueError("Embedding batch size and token budget must be positive.")
-        if not self.query_prompt.strip() or not self.document_prompt.strip():
-            raise ValueError("Set both the query and document prompt names.")
+        if self.preprocessing not in {"contextual", "source_only"}:
+            raise ValueError("Unknown embedding preprocessing mode.")
 
     @classmethod
     def from_environment(cls) -> "EmbeddingSettings":
@@ -58,6 +60,7 @@ class EmbeddingSettings:
             max_tokens=int(os.getenv("EMBEDDING_MAX_TOKENS", "8192")),
             query_prompt=os.getenv("EMBEDDING_QUERY_PROMPT", "nl2code_query"),
             document_prompt=os.getenv("EMBEDDING_DOCUMENT_PROMPT", "nl2code_document"),
+            preprocessing=os.getenv("EMBEDDING_PREPROCESSING", "contextual"),
         )
 
 
@@ -69,6 +72,7 @@ class EmbeddingModelInfo(BaseModel):
     max_tokens: int
     similarity_metric: Literal["cosine"] = "cosine"
     normalized: Literal[True] = True
+    preprocessing: Preprocessing = "contextual"
 
 
 class EmbeddingVector(BaseModel):
@@ -103,13 +107,15 @@ def _hash(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
-def _document(chunk: CodeChunk) -> str:
+def _document(chunk: CodeChunk, preprocessing: Preprocessing) -> str:
     if not chunk.source_code.strip():
         raise InvalidEmbeddingInput("Chunk source is empty or contains only whitespace.")
     if not chunk.chunk_id.strip() or not chunk.repository_id.strip() or not chunk.file_path.strip():
         raise InvalidEmbeddingInput("Chunk identity and file path are required.")
     if _hash(chunk.source_code) != chunk.content_hash:
         raise InvalidEmbeddingInput("Chunk source does not match its content hash.")
+    if preprocessing == "source_only":
+        return chunk.source_code.strip()
 
     context = [f"File: {chunk.file_path}"]
     for label, value in (
@@ -136,6 +142,7 @@ class EmbeddingPipeline:
     def __init__(self, model, settings: EmbeddingSettings, runtime_version: str) -> None:
         self._model = model
         self._settings = settings
+        self._runtime_version = runtime_version
         self._inference_lock = Lock()
         dimensions = model.get_sentence_embedding_dimension()
         limit = model.max_seq_length
@@ -145,7 +152,7 @@ class EmbeddingPipeline:
             raise EmbeddingUnavailable("The embedding model must declare a maximum sequence length.")
         self._prompts = {}
         for name in (settings.query_prompt, settings.document_prompt):
-            prompt = model.prompts.get(name)
+            prompt = model.prompts.get(name) if name else ""
             if not isinstance(prompt, str):
                 raise EmbeddingUnavailable(f"The embedding model does not provide prompt {name!r}.")
             self._prompts[name] = prompt
@@ -158,13 +165,24 @@ class EmbeddingPipeline:
             "normalize": True, "similarity": "cosine", "precision": "float32",
             "max_tokens": max_tokens, "dimensions": dimensions,
         }
+        if settings.preprocessing != "contextual":
+            configuration["preprocessing"] = settings.preprocessing
         self.info = EmbeddingModelInfo(
             name=settings.model_name,
             revision=settings.revision,
             dimensions=dimensions,
             configuration_hash=_hash(json.dumps(configuration, sort_keys=True)),
             max_tokens=max_tokens,
+            preprocessing=settings.preprocessing,
         )
+
+    def with_settings(self, *, batch_size: int, preprocessing: Preprocessing) -> "EmbeddingPipeline":
+        pipeline = EmbeddingPipeline(
+            self._model, replace(self._settings, batch_size=batch_size, preprocessing=preprocessing),
+            self._runtime_version,
+        )
+        pipeline._inference_lock = self._inference_lock
+        return pipeline
 
     def _prepare(self, body: str, prompt_name: str) -> PreparedInput:
         prompt = self._prompts[prompt_name]
@@ -190,10 +208,11 @@ class EmbeddingPipeline:
         return PreparedInput(body, _hash(complete), count)
 
     def _encode(self, inputs: list[PreparedInput], prompt_name: str):
+        prompt = {"prompt_name": prompt_name} if prompt_name else {"prompt": ""}
         with self._inference_lock:
             return self._model.encode(
                 [item.body for item in inputs],
-                prompt_name=prompt_name,
+                **prompt,
                 batch_size=self._settings.batch_size,
                 normalize_embeddings=True,
                 show_progress_bar=False,
@@ -238,7 +257,7 @@ class EmbeddingPipeline:
             logger.exception("Query embedding failed")
             raise EmbeddingUnavailable("Query embedding failed.") from error
 
-    def embed_chunks(self, chunks: Iterable[CodeChunk]) -> EmbeddingBatch:
+    def embed_chunks(self, chunks: Iterable[CodeChunk], *, retry_batches: bool = True) -> EmbeddingBatch:
         batch = EmbeddingBatch(model=self.info, records=[], failures=[])
         pending: list[tuple[int, CodeChunk, PreparedInput]] = []
         for index, chunk in enumerate(chunks):
@@ -248,7 +267,9 @@ class EmbeddingPipeline:
                 ))
                 continue
             try:
-                prepared = self._prepare(_document(chunk), self._settings.document_prompt)
+                prepared = self._prepare(
+                    _document(chunk, self._settings.preprocessing), self._settings.document_prompt
+                )
             except (InvalidEmbeddingInput, UnicodeError) as error:
                 batch.failures.append(EmbeddingFailure(
                     input_index=index, chunk_id=chunk.chunk_id, error=str(error)
@@ -262,23 +283,26 @@ class EmbeddingPipeline:
                 continue
             pending.append((index, chunk, prepared))
             if len(pending) == self._settings.batch_size:
-                self._embed_batch(pending, batch)
+                self._embed_batch(pending, batch, retry_batches)
                 pending.clear()
         if pending:
-            self._embed_batch(pending, batch)
+            self._embed_batch(pending, batch, retry_batches)
         batch.failures.sort(key=lambda failure: failure.input_index)
         return batch
 
-    def _embed_batch(self, pending: list[tuple[int, CodeChunk, PreparedInput]], batch: EmbeddingBatch) -> None:
+    def _embed_batch(self, pending: list[tuple[int, CodeChunk, PreparedInput]], batch: EmbeddingBatch,
+                     retry_batches: bool) -> None:
         try:
             vectors = self._encode([item[2] for item in pending], self._settings.document_prompt)
             if len(vectors) != len(pending):
                 raise EmbeddingUnavailable("Model returned the wrong number of chunk vectors.")
-        except Exception:
+        except Exception as error:
+            if not retry_batches:
+                raise EmbeddingUnavailable(f"Document batch inference failed: {error}") from error
             if len(pending) > 1:
                 middle = len(pending) // 2
-                self._embed_batch(pending[:middle], batch)
-                self._embed_batch(pending[middle:], batch)
+                self._embed_batch(pending[:middle], batch, retry_batches)
+                self._embed_batch(pending[middle:], batch, retry_batches)
                 return
             index, chunk, _ = pending[0]
             logger.exception("Inference failed for chunk %s", chunk.chunk_id)
@@ -334,9 +358,9 @@ def _load_pipeline(settings: EmbeddingSettings) -> EmbeddingPipeline:
         raise EmbeddingUnavailable("Could not load the configured embedding model.") from error
 
 
-def get_embedding_pipeline() -> EmbeddingPipeline:
+def get_embedding_pipeline(settings: EmbeddingSettings | None = None) -> EmbeddingPipeline:
     try:
-        settings = EmbeddingSettings.from_environment()
+        settings = settings or EmbeddingSettings.from_environment()
     except ValueError as error:
         raise EmbeddingUnavailable(f"Invalid embedding configuration. {error}") from error
     with _load_lock:

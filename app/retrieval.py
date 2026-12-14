@@ -1,6 +1,6 @@
 """Exact scoring and repository retrieval over a replaceable vector store."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from time import perf_counter
 from typing import Literal, Protocol
 
@@ -29,6 +29,7 @@ class VectorSnapshot:
     vectors: np.ndarray
     chunks: list[CodeChunk]
     incomplete: bool = False
+    input_hashes: dict[str, str] = field(default_factory=dict)
 
 
 class VectorStore(Protocol):
