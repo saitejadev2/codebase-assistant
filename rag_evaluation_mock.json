@@ -1,0 +1,121 @@
+{
+  "mode": "mock",
+  "retrieval": "verified fixture evidence supplied directly",
+  "semantic_metrics": {
+    "answer_correctness": null,
+    "faithfulness": null,
+    "relevance": null,
+    "completeness": null,
+    "citation_correctness": null
+  },
+  "examples": [
+    {
+      "example": {
+        "question": "How does factorial calculate the result?",
+        "path": "maths.py",
+        "truth": "It starts at one and multiplies by each integer from two through n.",
+        "support": "for i in range(2, n + 1):",
+        "answerable": true
+      },
+      "result": {
+        "answer": "It starts at one and multiplies by each integer from two through n. [S_2455d94e1cf6ec4d]",
+        "citations": [
+          {
+            "reference_id": "S_2455d94e1cf6ec4d",
+            "file_path": "maths.py",
+            "symbol_id": "471054f9c1ad9025a0cdbfa3ad616a6d6ea6970b9314c516639adccd102d9bbc",
+            "qualified_name": "factorial",
+            "start_line": 1,
+            "end_line": 5,
+            "chunk_ids": [
+              "2894d6f371c33b9759c06479ac87852bfe36c2de73bec8e49bd0bc0ae7202ab2"
+            ]
+          }
+        ],
+        "retrieval_status": "ok",
+        "generation_status": "completed",
+        "insufficient_evidence": false,
+        "failures": {},
+        "omitted_chunks": [],
+        "input_tokens_estimated": 674,
+        "input_tokens": null,
+        "output_tokens": null,
+        "total_ms": 8.735899988096207,
+        "generation_ms": 0.39250002009794116,
+        "citation_validation": "reference_existence_only"
+      },
+      "end_to_end_ms": 8.784000005107373,
+      "human_review": null
+    },
+    {
+      "example": {
+        "question": "How is JSON loaded from a file?",
+        "path": "files.py",
+        "truth": "read_json opens the path as UTF-8 text and passes the stream to json.load.",
+        "support": "json.load(stream)",
+        "answerable": true
+      },
+      "result": {
+        "answer": "read_json opens the path as UTF-8 text and passes the stream to json.load. [S_8fe33096d73124c1]",
+        "citations": [
+          {
+            "reference_id": "S_8fe33096d73124c1",
+            "file_path": "files.py",
+            "symbol_id": "77b692c724e7c9687bdf73dfc2b57e588dc7e4253a4ddd00592836fd4f56ab3d",
+            "qualified_name": "read_json",
+            "start_line": 1,
+            "end_line": 4,
+            "chunk_ids": [
+              "34c4cd2bc38a62aacff9add5af30ad0c2ef892953ee656af9bd980267603cb7e"
+            ]
+          }
+        ],
+        "retrieval_status": "ok",
+        "generation_status": "completed",
+        "insufficient_evidence": false,
+        "failures": {},
+        "omitted_chunks": [],
+        "input_tokens_estimated": 849,
+        "input_tokens": null,
+        "output_tokens": null,
+        "total_ms": 2.2555000032298267,
+        "generation_ms": 0.16729999333620071,
+        "citation_validation": "reference_existence_only"
+      },
+      "end_to_end_ms": 2.2806000197306275,
+      "human_review": null
+    },
+    {
+      "example": {
+        "question": "How does this repository render a terrain mesh?",
+        "path": null,
+        "truth": "The supplied fixture has no source evidence for terrain rendering.",
+        "support": null,
+        "answerable": false
+      },
+      "result": {
+        "answer": "",
+        "citations": [],
+        "retrieval_status": "insufficient_retrieval_evidence",
+        "generation_status": "abstained",
+        "insufficient_evidence": true,
+        "failures": {},
+        "omitted_chunks": [],
+        "input_tokens_estimated": 494,
+        "input_tokens": null,
+        "output_tokens": null,
+        "total_ms": 0.4914000164717436,
+        "generation_ms": 0,
+        "citation_validation": "reference_existence_only"
+      },
+      "end_to_end_ms": 0.5097000394016504,
+      "human_review": null
+    }
+  ],
+  "mean_latency_ms": 3.8276000025992594,
+  "mean_end_to_end_ms": 3.858100021413217,
+  "provider_failures": 0,
+  "retrieval_failures": 0,
+  "citation_validation_failures": 0,
+  "unanswerable_abstention": 1
+}

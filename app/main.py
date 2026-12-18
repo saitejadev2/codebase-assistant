@@ -2,10 +2,11 @@
 
 import os
 import sqlite3
+import secrets
 from pathlib import Path
 
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException, Query, Response
+from fastapi import FastAPI, HTTPException, Query, Response, Header
 from pydantic import BaseModel, Field, FiniteFloat, ValidationError
 
 from app.ast_analysis import AstSummary, analyze_python_file
@@ -27,6 +28,8 @@ from app.embeddings import (
 from app.indexing import IndexSnapshot, RefreshResult, get_index, refresh_index
 from app.hybrid import Candidate, HybridIndex, HybridResult, concurrent_search
 from app.reranking import RerankedResult, rerank
+from app.llm import ChatProvider, GenerationSettings
+from app.rag import ContextSettings, HistoryTurn, RAGResult, answer_question
 from app.repositories import CloneResult, clone_repository
 from app.qdrant_store import get_qdrant, synchronize
 from app.retrieval import IncompatibleIndex, InvalidVectors, Metric, SearchResult, search_repository
@@ -83,6 +86,56 @@ class HybridRequest(EmbeddingQuery):
 class RerankRequest(HybridRequest):
     candidate_limit: int = Field(default=10, ge=1, le=100)
     rerank_timeout: float = Field(default=15, gt=0, le=180)
+
+
+class RAGRequest(RerankRequest):
+    query: str = Field(min_length=1, max_length=20000)
+    history: list[HistoryTurn] = Field(default_factory=list, max_length=20)
+
+
+@app.post("/repositories/{repository_id}/rag", response_model=RAGResult)
+async def rag_answer(repository_id: str, request: RAGRequest, authorization: str | None = Header(default=None)):
+    configured_token = os.getenv("RAG_API_TOKEN", "")
+    if not configured_token:
+        raise HTTPException(status_code=503, detail="Configure RAG_API_TOKEN to enable generation.")
+    supplied = authorization.removeprefix("Bearer ") if authorization else ""
+    if not secrets.compare_digest(supplied.encode(), configured_token.encode()):
+        raise HTTPException(status_code=401, detail="RAG authorization failed.")
+    allowed = {value.strip() for value in os.getenv("RAG_ALLOWED_REPOSITORIES", "").split(",") if value.strip()}
+    if repository_id not in allowed:
+        raise HTTPException(status_code=403, detail="Repository is not enabled for generation.")
+    if not request.query.strip():
+        raise HTTPException(status_code=422, detail="Query must contain text.")
+    if any(turn.repository_id != repository_id for turn in request.history):
+        raise HTTPException(status_code=422, detail="History must belong to the requested repository.")
+    try:
+        provider = ChatProvider(GenerationSettings.environment())
+        context = ContextSettings(
+            int(os.getenv("RAG_EXPANSION_SEARCHES", "2")), int(os.getenv("RAG_EXPANSION_CHUNKS", "3")),
+            int(os.getenv("RAG_EXPANSION_TOKENS", "512")),
+        )
+    except (ValueError, OSError) as error:
+        raise HTTPException(status_code=503, detail="Generation model or tokenizer is not configured correctly.") from error
+    snapshot = qdrant_snapshot(repository_id)
+    retrieval_request = RerankRequest(**request.model_dump(exclude={"history"}))
+    try:
+        retrieved = await reranked_search(repository_id, retrieval_request)
+    except Exception:
+        return RAGResult(retrieval_status="failed", generation_status="not_started",
+                         failures={"retrieval": "Source retrieval failed."})
+
+    def expand():
+        from app.reranking import explicit_symbols
+        index = HybridIndex(index_storage_root())
+        candidates = []
+        for name in sorted(explicit_symbols(request.query))[:context.expansion_searches]:
+            candidates.extend(index.retrieve(snapshot, name, "symbol", context.expansion_chunks,
+                **{key: getattr(request, key) for key in ("file_path", "language", "parent_scope", "qualified_name")}))
+        return candidates
+
+    return await answer_question(repository_id, request.query, request.history, retrieved, snapshot,
+        provider, expansion=expand, context_settings=context,
+        secrets=(provider.settings.api_key, configured_token, os.getenv("QDRANT_API_KEY", "local-development-key")))
 
 
 @app.post("/repositories/{repository_id}/rerank/search", response_model=RerankedResult)

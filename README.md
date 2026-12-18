@@ -125,6 +125,8 @@ Run `semantic` for manually labeled code with the real model or `scalability` fo
 
 ## Compare embedding models
 
+For cited answers over retrieved source evidence, see [RAG.md](RAG.md).
+
 For the cross-encoder endpoint and evaluation, see [RERANKING.md](RERANKING.md).
 
 For concurrent dense, BM25, and symbol retrieval with reciprocal rank fusion, see [HYBRID.md](HYBRID.md).

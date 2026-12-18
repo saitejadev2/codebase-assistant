@@ -1,0 +1,6 @@
+{
+  "mode": "live",
+  "status": "not_configured",
+  "semantic_metrics": null,
+  "reason": "Configure LLM_MODEL, LLM_TOKENIZER, endpoint credentials and budgets."
+}
