@@ -132,7 +132,7 @@ class QdrantStore:
         vectors = info.config.params.vectors
         if not isinstance(vectors, models.VectorParams) or vectors.size != model.dimensions or vectors.distance != distance:
             raise IncompatibleIndex("Qdrant collection vector configuration is incompatible.")
-        for field in ("repository_id", "file_path", "language", "qualified_name", "chunk_version"):
+        for field in ("repository_id", "file_path", "language", "qualified_name", "parent_scope", "chunk_version"):
             if field not in info.payload_schema:
                 self.call("create_payload_index", collection_name=name, field_name=field,
                           field_schema=models.PayloadSchemaType.KEYWORD, wait=True)
@@ -163,6 +163,7 @@ class QdrantStore:
                         "repository_id": snapshot.repository_id, "chunk_id": chunk.chunk_id,
                         "symbol_id": chunk.symbol_id, "file_path": chunk.file_path,
                         "language": chunk.language, "qualified_name": chunk.qualified_name,
+                        "parent_scope": chunk.parent_scope,
                         "content_hash": chunk.content_hash, "chunk_version": chunk_version(chunk),
                         "embedding_model": snapshot.model.name, "model_revision": snapshot.model.revision,
                         "configuration_hash": snapshot.model.configuration_hash,

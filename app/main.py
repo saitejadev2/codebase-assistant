@@ -25,6 +25,8 @@ from app.embeddings import (
     get_embedding_pipeline,
 )
 from app.indexing import IndexSnapshot, RefreshResult, get_index, refresh_index
+from app.hybrid import Candidate, HybridIndex, HybridResult, concurrent_search
+from app.reranking import RerankedResult, rerank
 from app.repositories import CloneResult, clone_repository
 from app.qdrant_store import get_qdrant, synchronize
 from app.retrieval import IncompatibleIndex, InvalidVectors, Metric, SearchResult, search_repository
@@ -61,6 +63,79 @@ class QdrantSearchRequest(EmbeddingQuery):
     file_path: str | None = None
     language: str | None = None
     qualified_name: str | None = None
+
+
+class HybridRequest(EmbeddingQuery):
+    k: int = Field(default=5, ge=1, le=100)
+    rrf_constant: int = Field(default=60, ge=1)
+    dense_limit: int = Field(default=30, ge=1, le=1000)
+    bm25_limit: int = Field(default=30, ge=1, le=1000)
+    symbol_limit: int = Field(default=30, ge=1, le=1000)
+    dense_timeout: float = Field(default=30, gt=0, le=120)
+    bm25_timeout: float = Field(default=5, gt=0, le=120)
+    symbol_timeout: float = Field(default=5, gt=0, le=120)
+    file_path: str | None = None
+    language: str | None = None
+    parent_scope: str | None = None
+    qualified_name: str | None = None
+
+
+class RerankRequest(HybridRequest):
+    candidate_limit: int = Field(default=10, ge=1, le=100)
+    rerank_timeout: float = Field(default=15, gt=0, le=180)
+
+
+@app.post("/repositories/{repository_id}/rerank/search", response_model=RerankedResult)
+async def reranked_search(repository_id: str, request: RerankRequest):
+    candidates = await hybrid_search(repository_id, HybridRequest(
+        **{**request.model_dump(exclude={"candidate_limit", "rerank_timeout"}), "k": request.candidate_limit}
+    ))
+    return await rerank(repository_id, request.query, candidates, request.candidate_limit,
+                        request.k, request.rerank_timeout)
+
+
+@app.post("/repositories/{repository_id}/hybrid/refresh")
+def refresh_hybrid(repository_id: str):
+    snapshot = qdrant_snapshot(repository_id)
+    try:
+        symbols = get_index(repository_storage_root(), index_storage_root(), repository_id, 10000, 0)
+        if symbols.total > 10000:
+            raise ValueError("Symbol index exceeds the supported refresh limit.")
+        python_paths = {chunk.file_path for chunk in snapshot.chunks if chunk.language == "python"}
+        if python_paths - {file.path for file in symbols.files}:
+            raise ValueError("Refresh the symbol table before building the hybrid index.")
+        return HybridIndex(index_storage_root()).refresh(snapshot, symbols.files)
+    except ValueError as error:
+        raise HTTPException(status_code=409, detail=str(error)) from None
+
+
+@app.post("/repositories/{repository_id}/hybrid/search", response_model=HybridResult)
+async def hybrid_search(repository_id: str, request: HybridRequest):
+    if not request.query.strip():
+        raise HTTPException(status_code=422, detail="Query must contain text.")
+    snapshot = qdrant_snapshot(repository_id)
+    index = HybridIndex(index_storage_root())
+    filters = {key: getattr(request, key) for key in
+               ("file_path", "language", "parent_scope", "qualified_name")}
+
+    def dense():
+        pipeline = get_embedding_pipeline()
+        result = get_qdrant().search(
+            snapshot, pipeline.embed_query(request.query), k=request.dense_limit, **filters
+        )
+        if result["stale_point_ids"]:
+            raise ValueError("Dense index contains stale points. Reconcile Qdrant.")
+        return [Candidate(chunk=hit.chunk, score=hit.score) for hit in result["result"].hits]
+
+    return await concurrent_search(
+        snapshot, request.query,
+        {"dense": dense,
+         "bm25": lambda: index.retrieve(snapshot, request.query, "bm25", request.bm25_limit, **filters),
+         "symbol": lambda: index.retrieve(snapshot, request.query, "symbol", request.symbol_limit, **filters)},
+        {"dense": request.dense_limit, "bm25": request.bm25_limit, "symbol": request.symbol_limit},
+        {"dense": request.dense_timeout, "bm25": request.bm25_timeout, "symbol": request.symbol_timeout},
+        request.k, request.rrf_constant,
+    )
 
 
 @app.get("/health/qdrant")
